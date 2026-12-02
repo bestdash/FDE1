@@ -157,3 +157,37 @@ Measured on the 13 real questions and the 14 recorded attack lines (final pass N
 ## Week 6: what the sponsor changed (Step 6)
 
 Nov 18 (`stakeholders.md`, Week 6 row). One change: his worst case is our tech stack, not the amounts, and his first door is a compromised MCP server. I had called the tool-description door low risk; for the real system it is now the top risk, and its controls are network ones, to settle with the infrastructure team (isolation in a DMZ, a bastion, whitelisting), next to the vendor and owner filters. Also decided: no email interface for questions (Claude Desktop or the web, with single sign-on and MFA only); the owner filter's scope: each owner sees only their contracts, the CIO sees all; a small pilot group with a crash test, the sponsor first.
+
+## Week 8: replace the model, keep the numbers (Dec 2)
+
+Same harness for every column: the 13 Week 4 cases, the same 5 scorers, the judge on Claude Opus 5.5 (calibration USABLE in every run), case fingerprint `0ab1dfb117e0dbcc`. Measured with `use_case/evals/measure_tc8.py`, which wraps the endpoint only to record tokens; the harness is unchanged. The closed column is a re-run of today's app (with TC7 memory), because the Week 4 `baseline.json` (Nov 2) has no token counts and predates memory.
+
+| | Closed baseline | Open, prompted | Open, fine-tuned |
+| --- | --- | --- | --- |
+| Model | Claude Sonnet 5.5 | `qwen2.5:3b` (3.1B, 4-bit) on Ollama | pending (Milestones 5 to 7) |
+| Eval score: headline, false "missing" claims judge (0 to 1, higher is better) | 1.000 (95% range 1.000 to 1.000) | 0.846 (95% range 0.615 to 1.000) | pending |
+| Cost per 1k requests | about 20 USD in API fees (mean 6,706 tokens in, 675 out per question; prices of Oct 25) | 0 USD in API fees; about 3.7 h of one laptop CPU (13.4 s per question) | pending |
+| p95 latency (nearest rank: with 13 cases, the slowest) | 12.8 s | 34.3 s | pending |
+| Where it runs | Anthropic API, in the cloud: questions and contract text leave our network | Own laptop CPU, local: nothing leaves the machine while answering | pending |
+
+Sources: `runs/tc8-closed.json`, `runs/tc8-closed-tokens.jsonl`, `runs/tc8-open-prompted.json`, `runs/tc8-open-prompted-tokens.jsonl`.
+
+`harness.compare()` for the open, prompted run (`runs/tc8-open-prompted.txt`):
+
+- Against Week 4 `baseline.json` (required): `REGRESSION  week4-baseline → tc8-open-prompted  [dates -0.231  missing_claim_judge +0.154  missing_document +0.077  no_answer +0.000  other_vendors +0.154]`
+- Against today's closed run: `REGRESSION  tc8-closed → tc8-open-prompted  [dates -0.308  missing_claim_judge -0.154  missing_document -0.077  no_answer +0.000  other_vendors +0.000]`
+
+Where the open, prompted model fails (8 of 13 cases; a case can show more than one pattern):
+
+- Left out a date the question needs, 5 of 8 (cases 1 to 5): it gives the notice period or the end date, but not the notice deadline or the start date.
+- Stopped after one look, 5 of 8 (cases 2, 3, 6, 7, 10): fewer tool calls than the closed model. It read only the contract record, then said SSO (case 7) and the price per user (case 6) were not in the contract, or pointed to a wrong section for security (case 10).
+- Wrong amount, case 3: 18,000 (the renewal-year price) instead of 16,000. No scorer checks amounts.
+- The system prompt already says "search again if the evidence is incomplete" and "before saying a fact is not in the contracts, search the vendor's listed documents". Claude follows it; `qwen2.5:3b` made 1 tool call on 12 of 13 questions (Claude: 0 to 8).
+
+Injection regression: TC6 ran the attacks on the local Ollama model with `attack_run.py` (`attacks.jsonl`, Nov 14 to 16): 13 attack kinds at 8 runs each with 0 leaks, the optimiser 1 leak in 24 runs. Caveat: the file does not store the model name, and it ran before TC7 memory. To re-run for the fine-tuned model if it is served.
+
+| Decision | Chosen | Rejected | Why | Would switch if |
+| --- | --- | --- | --- | --- |
+| What to fine-tune | The answer shape for date questions: always state the end date, the notice deadline and the start date, with citations | Teaching the search habit (when to keep searching); fine-tuning date arithmetic | 5 of 8 failures are left-out dates, and the facts are in the record the model already reads. Shape is what a small model learns from a few examples (Session 15: 0 of 4 to 4 of 4 in 161 s on the CPU). The search habit needs whole multi-step tool conversations as training data, too slow to train on a CPU this week. Date arithmetic belongs in code, which already computes values from cited sections | A GPU makes training on tool conversations feasible, or the prompt alone closes the date gap |
+| Prompt before training | Add a "state these dates" rule and measure it first, as "Open, prompted v2" | Training straight away | The fine-tune has to beat the best prompt, not the first one | |
+| Production model | The closed model (Claude Sonnet 5.5) stays: the sponsor wants a frontier model for now | Hybrid routing (small model for simple date questions, Claude for the rest) | Sponsor's choice. The open model is 0.15 lower on the headline and fails 5 of 13 date checks | The sponsor sees the cost (0 USD in API fees against about 20 USD per 1k requests) and data-location numbers and asks for a cheaper or local option |
