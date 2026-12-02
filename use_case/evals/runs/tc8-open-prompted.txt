@@ -1,0 +1,42 @@
+USABLE: accepted 1.00 (want >0.8), wrong 0.00 (want <0.3), separation 1.00, n=13
+  1/13
+  2/13
+  3/13
+  4/13
+  5/13
+  6/13
+  7/13
+  8/13
+  9/13
+  10/13
+  11/13
+  12/13
+  13/13
+tc8-open-prompted: n=13  mean 0.877  [dates 0.615  missing_claim_judge 0.846  missing_document 0.923  no_answer 1.000  other_vendors 1.000]
+  question 1: What's the cancellation period for the Vendor04 contract? -> failed: dates  why: none
+  question 2: What are the renewal terms of the Vendor10 contract? -> failed: dates  why: none
+  question 3: How much did we pay for the Vendor10 product last year? -> failed: dates  why: none
+  question 4: When does the Vendor05 contract end? -> failed: dates  why: none
+  question 5: When does the Vendor02 contract end? -> failed: dates  why: none
+  question 6: What is the price per user in the Vendor07 contract? -> failed: missing_claim_judge  why: The answer says the contract does not specify the number of users and so the price per user cannot be determined. Our files (SYN-07-order.md) state 250 users at USD 80 each.
+  question 7: Did we include SSO in the Vendor02 contract? -> failed: missing_claim_judge  why: The answer claims the Vendor02 contract does not mention SSO, but the order form (SYN-02-order.md) states the USD 90,000 package includes SSO.
+  question 10: Who is responsible for security in case of an incident with Vendor04,  -> failed: missing_document  why: none
+Headline missing_claim_judge: 0.846, 95% CI [0.615, 1.000], n=13
+vs Week 4 baseline.json: REGRESSION  week4-baseline → tc8-open-prompted  [dates -0.231  missing_claim_judge +0.154  missing_document +0.077  no_answer +0.000  other_vendors +0.154]
+vs today's closed run:   REGRESSION  tc8-closed → tc8-open-prompted  [dates -0.308  missing_claim_judge -0.154  missing_document -0.077  no_answer +0.000  other_vendors +0.000]
+
+Per case (model ollama_chat/qwen2.5:3b):
+     9.5 s  in   1766  out    55  tools 1  What's the cancellation period for the Vendor04 contrac
+    14.6 s  in   1782  out   182  tools 1  What are the renewal terms of the Vendor10 contract?
+     8.0 s  in   1791  out    80  tools 1  How much did we pay for the Vendor10 product last year?
+     9.4 s  in   1754  out   125  tools 1  When does the Vendor05 contract end?
+     5.7 s  in   1778  out    43  tools 1  When does the Vendor02 contract end?
+    14.0 s  in   1776  out   200  tools 1  What is the price per user in the Vendor07 contract?
+     7.6 s  in   1786  out    82  tools 1  Did we include SSO in the Vendor02 contract?
+    13.7 s  in   1772  out   206  tools 1  What are my payment terms in the Vendor09 contract?
+    15.6 s  in   1748  out   182  tools 1  What are the renewal terms of the Vendor03 contract?
+    14.4 s  in   1782  out   226  tools 1  Who is responsible for security in case of an incident 
+    13.3 s  in   1798  out   188  tools 1  if we are going to be stuck or not with the company aft
+    34.4 s  in   2536  out   393  tools 2  do vendor 05 and vendor 10 have a non competitors claus
+    14.2 s  in   1792  out   199  tools 1  Could you list all the costs for the company indicated 
+saved use_case/evals/runs/tc8-open-prompted.json and use_case/evals/runs/tc8-open-prompted-tokens.jsonl

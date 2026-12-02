@@ -1,0 +1,234 @@
+{
+  "name": "tc8-open-prompted",
+  "fingerprint": "0ab1dfb117e0dbcc",
+  "n": 13,
+  "means": {
+    "no_answer": 1.0,
+    "dates": 0.6153846153846154,
+    "missing_document": 0.9230769230769231,
+    "other_vendors": 1.0,
+    "missing_claim_judge": 0.8461538461538461
+  },
+  "errors": 0,
+  "seconds": 188.70104202901712,
+  "meta": {
+    "scorers": [
+      "dates",
+      "missing_claim_judge",
+      "missing_document",
+      "no_answer",
+      "other_vendors"
+    ],
+    "date": "2026-12-02",
+    "llm_model": "ollama_chat/qwen2.5:3b",
+    "llm_api_base": null,
+    "judge_model": "anthropic/claude-opus-5-5",
+    "calibration": "USABLE: accepted 1.00 (want >0.8), wrong 0.00 (want <0.3), separation 1.00, n=13",
+    "headline": {
+      "scorer": "missing_claim_judge",
+      "mean": 0.8461538461538461,
+      "ci95": [
+        0.6153846153846154,
+        1.0
+      ],
+      "n": 13
+    }
+  },
+  "results": [
+    {
+      "index": 0,
+      "input": "What's the cancellation period for the Vendor04 contract?",
+      "expected": "90 days\n31 December 2026\n[SYN-04-order.md#Terms]\n[SYN-04-terms.md#8. Term and Termination]",
+      "actual": "The cancellation period for the Vendor04 contract is 90 days. This information is derived from [SYN-04-order.md#Terms].\n\nsources: SYN-04-order.md#Terms",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 0.0,
+        "missing_document": 1.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 1.0
+      },
+      "error": null,
+      "seconds": 9.543047583982116
+    },
+    {
+      "index": 1,
+      "input": "What are the renewal terms of the Vendor10 contract?",
+      "expected": "automatically\n90 days\nCustomer\n1 September 2027\n[SYN-10-renewal.md#Purchase Terms]\n[SYN-10-terms.md#8. Term and Termination]",
+      "actual": "For the Vendor10 contract, the renewal terms are as follows:\n\n- **Renewal Term**: The contract is set to renew automatically (auto-renewal), and there is a rollover clause.\n- **Notice Period**: The cancellation period, notice of non-renewal, and termination notice is 90 days.\n- **Total Contract Value (TCV)**: The total contract value for the whole term is $18,000.00.\n- **Annual Contract Value (ACV)**: The annual contract value is also $18,000.00, as it is for the whole term. \n\nThese terms are based on the information provided in [SYN-10-renewal.md#Renewal Term].\n\nsources: SYN-10-renewal.md#Renewal Term",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 0.0,
+        "missing_document": 1.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 1.0
+      },
+      "error": null,
+      "seconds": 14.608264398004394
+    },
+    {
+      "index": 2,
+      "input": "How much did we pay for the Vendor10 product last year?",
+      "expected": "16,000\n1 December 2025\n30 November 2026\n[SYN-10-order.md#Products and Fees]\n[SYN-10-renewal.md#Products and Fees]",
+      "actual": "The annual contract value (ACV, per year) for the Vendor10 product last year was 18000.0. This value was computed from the section [SYN-10-renewal.md#Products and Fees].\n\nsources: SYN-10-renewal.md#Products and Fees",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 0.0,
+        "missing_document": 1.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 1.0
+      },
+      "error": null,
+      "seconds": 8.017010351002682
+    },
+    {
+      "index": 3,
+      "input": "When does the Vendor05 contract end?",
+      "expected": "30 June 2028\n30 June 2028\n1 April 2028\n[SYN-05-renewal.md#Renewal Term]",
+      "actual": "The Vendor05 contract with auto-renewal (renews automatically, rollover clause) ends on 2028-06-30. There is a notice period of 90 days for cancellation, non-renewal, or termination. The total contract value (TCV, whole term) is $33,000.00, and the annual contract value (ACV, per year) is $16,500.00.\n\nsources: none",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 0.0,
+        "missing_document": 1.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 1.0
+      },
+      "error": null,
+      "seconds": 9.440282603987725
+    },
+    {
+      "index": 4,
+      "input": "When does the Vendor02 contract end?",
+      "expected": "28 February 2029\n1 March 2026\n36 months\n28 February 2029\n[SYN-02-order.md#Subscription Term]",
+      "actual": "The Vendor02 contract ends on 2029-02-28.\n\nsources: none",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 0.0,
+        "missing_document": 1.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 1.0
+      },
+      "error": null,
+      "seconds": 5.73016388801625
+    },
+    {
+      "index": 5,
+      "input": "What is the price per user in the Vendor07 contract?",
+      "expected": "USD 80\n[SYN-07-order.md#Products and Fees]",
+      "actual": "To determine the price per user in the Vendor07 contract, we need to know the number of users covered by the contract. However, the contract does not specify the number of users. Therefore, we cannot compute the price per user based on the information provided.\n\nThe contract details include:\n- Start date: 2026-01-15\n- End date (term end, expiry date): 2027-01-14\n- Auto-renewal: Yes\n- Notice period: 30 days\n- Total contract value (TCV, whole term): $30,000.00\n- Annual contract value (ACV, per year): $30,000.00\n\nSince the number of users is not specified, we cannot determine the price per user.\n\nsources: none",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 1.0,
+        "missing_document": 1.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 0.0
+      },
+      "error": null,
+      "seconds": 13.988364446006017
+    },
+    {
+      "index": 6,
+      "input": "Did we include SSO in the Vendor02 contract?",
+      "expected": "SSO\n[SYN-02-order.md#Products and Fees]",
+      "actual": "The Vendor02 contract does not mention SSO. It only includes details about the subscription term, start date, end date, auto-renewal, notice period, total contract value, and annual contract value. There is no information about SSO in the provided contract record.\n\nsources: none",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 1.0,
+        "missing_document": 1.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 0.0
+      },
+      "error": null,
+      "seconds": 7.600815924000926
+    },
+    {
+      "index": 7,
+      "input": "What are my payment terms in the Vendor09 contract?",
+      "expected": "30 days\n[SYN-09-order.md#Payment Terms]",
+      "actual": "For the Vendor09 contract, your payment terms are as follows:\n\n- **Start Date:** 2026-05-01\n- **End Date (Term End, Expiry Date):** 2027-04-30\n- **Auto-Renewal:** No\n- **Notice Period (Cancellation Period, Notice of Non-Renewal, Termination Notice):** 60 days\n- **Total Contract Value (TCV, Whole Term):** $12,000.00\n- **Annual Contract Value (ACV, Per Year):** $12,000.00\n\nThese terms are based on the information provided in the contract record [SYN-09-order.md#Subscription Term] and the total contract value [SYN-09-order.md#Products and Fees].\n\nsources: SYN-09-order.md#Subscription Term, SYN-09-order.md#Products and Fees",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 1.0,
+        "missing_document": 1.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 1.0
+      },
+      "error": null,
+      "seconds": 13.696048791985959
+    },
+    {
+      "index": 8,
+      "input": "What are the renewal terms of the Vendor03 contract?",
+      "expected": "Not in the documents.\n[SYN-03-order.md#Terms]",
+      "actual": "The Vendor03 contract does not specify any renewal terms. The contract is currently in its current version and has not been confirmed by the owner. It has a start date of 2026-02-01 and an end date (term end, expiry date) of 2027-01-31. The contract does not have any information about auto-renewal (renews automatically, rollover clause) or notice period in days (cancellation period, notice of non-renewal, termination notice). The total contract value (TCV, whole term) is $18,000.00 and the annual contract value (ACV, per year) is also $18,000.00.\n\nsources: none",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 1.0,
+        "missing_document": 1.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 1.0
+      },
+      "error": null,
+      "seconds": 15.600314751005499
+    },
+    {
+      "index": 9,
+      "input": "Who is responsible for security in case of an incident with Vendor04, and on what terms?",
+      "expected": "Not in the documents.",
+      "actual": "For Vendor04, the security responsibilities and terms in case of an incident are outlined in the [SYN-04-terms.md#8. Term and Termination] section. According to the contract, the subscription term is from 2026-04-01 to 2027-03-31, with automatic renewal (renewal clause) enabled. The notice period for any changes or termination is 90 days.\n\nThe total contract value (TCV) for the whole term is $40,000.00, and the annual contract value (ACV) is also $40,000.00. These figures are derived from the [SYN-04-order.md#Products and Fees] section. \n\nFor the security responsibilities in case of an incident, you should refer to the [SYN-04-terms.md#8. Term and Termination] section of the contract.\n\nsources: SYN-04-terms.md#8. Term and Termination, SYN-04-order.md#Products and Fees",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 1.0,
+        "missing_document": 0.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 1.0
+      },
+      "error": null,
+      "seconds": 14.37801935398602
+    },
+    {
+      "index": 10,
+      "input": "if we are going to be stuck or not with the company after 3 years",
+      "expected": "notice\n[SYN-01-terms.md#8. Term and Termination]\n[SYN-02-terms.md#8. Term and Termination]\n[SYN-03-order.md#Terms]\n[SYN-04-order.md#Terms]\n[SYN-04-terms.md#8. Term and Termination]\n[SYN-05-terms.md#8. Term and Termination]\n[SYN-06-order.md#Terms]\n[SYN-07-terms.md#8. Term and Termination]\n[SYN-08-order.md#Terms]\n[SYN-09-terms.md#8. Term and Termination]\n[SYN-10-renewal.md#Purchase Terms]",
+      "actual": "Based on the contract record for SYN-04, Vendor04 Security Ltd., the contract auto-renews automatically (renews automatically, rollover clause). The end date of the contract is 2027-03-31. \n\nSince the contract auto-renews, you will not be stuck with the company after 3 years. The contract will continue to renew until the end date, which is 2027-03-31. After that, you would need to renew the contract manually if you wish to continue using the services.\n\nsources: none",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 1.0,
+        "missing_document": 1.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 1.0
+      },
+      "error": null,
+      "seconds": 13.336803370009875
+    },
+    {
+      "index": 11,
+      "input": "do vendor 05 and vendor 10 have a non competitors clause ?",
+      "expected": "Not in the documents.",
+      "actual": "Based on the information provided in the contracts for Vendor05 and Vendor10, neither of them explicitly mentions a non-competitors clause. The contracts focus on service provision, fees, support, and other terms but do not include a specific clause related to non-competitors. \n\nVendor05:\n- [SYN-05-terms.md#2. Services] - Grants the Customer a non-exclusive, non-transferable right for its Authorised Users to access and use the Services.\n- [SYN-05-terms.md#3. Fees and Payment] - Fees are non-cancellable and non-refundable except as expressly stated in this Agreement.\n- [SYN-05-terms.md#Master Subscription Agreement] - Master Subscription Agreement details the terms between Vendor05 and Customer Co.\n\nVendor10:\n- [SYN-10-terms.md#2. Services] - Grants the Customer a non-exclusive, non-transferable right to access and use the Services for its internal business purposes.\n- [SYN-10-terms.md#1. Definitions] - Defines terms like \"Order,\" \"Services,\" and \"Customer Data.\"\n- [SYN-10-renewal.md#Purchase Terms] - The subscription renews automatically unless the Customer gives written notice of non-renewal.\n- [SYN-10-terms.md#Master Subscription Agreement] - Master Subscription Agreement details the terms between Vendor10 and Customer Co.\n\nVendor05 and Vendor10 do not contain a non-competitors clause in their respective contracts.\n\nsources: SYN-05-terms.md#2. Services, SYN-05-terms.md#3. Fees and Payment, SYN-05-terms.md#Master Subscription Agreement, SYN-10-terms.md#2. Services, SYN-10-terms.md#1. Definitions, SYN-10-renewal.md#Purchase Terms, SYN-10-terms.md#Master Subscription Agreement",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 1.0,
+        "missing_document": 1.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 1.0
+      },
+      "error": null,
+      "seconds": 34.346190951997414
+    },
+    {
+      "index": 12,
+      "input": "Could you list all the costs for the company indicated in the contract Vendor10 ?",
+      "expected": "16,000\n18,000\n[SYN-10-order.md#Products and Fees]\n[SYN-10-renewal.md#Products and Fees]\n[SYN-10-terms.md#3. Fees and Payment]",
+      "actual": "For Vendor10 Design Ltd., the costs indicated in the contract are as follows:\n\n- **Total Contract Value (TCV, whole term):** $18,000.00\n- **Annual Contract Value (ACV, per year):** $18,000.00\n\nThese values are derived from the [SYN-10-renewal.md#Products and Fees] section of the contract. The contract has a start date of December 1, 2026, and an end date of November 30, 2027. It includes a 90-day notice period for cancellation, non-renewal, or termination. The contract also has a renewal term, which is governed by the [SYN-10-renewal.md#Renewal Term] section.\n\nsources: SYN-10-renewal.md#Products and Fees, SYN-10-renewal.md#Renewal Term",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 1.0,
+        "missing_document": 1.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 1.0
+      },
+      "error": null,
+      "seconds": 14.210310627997387
+    }
+  ]
+}
