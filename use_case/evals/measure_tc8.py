@@ -75,6 +75,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("name", help="run name, also the file name in runs/ (e.g. tc8-closed)")
     parser.add_argument("--limit", type=int, help="dry run: only the first N cases, no judge, no compare")
+    parser.add_argument("--against", default="tc8-closed",
+                        help="closed run in runs/ to compare with, same prompt version (e.g. tc8-closed-v2)")
     args = parser.parse_args()
 
     report_file = RUNS / f"{args.name}.json"
@@ -110,11 +112,11 @@ def main():
         # 1. Required by the README: against the frozen Week 4 baseline (Nov 2).
         #    Must say PASS or REGRESSION, not NOT COMPARABLE.
         print("vs Week 4 baseline.json:", harness.compare(harness.load(BASELINE), report))
-        # 2. Extra, stricter: against today's closed run (same app version as this run).
-        #    Skipped for the closed run itself, and before that run exists.
-        closed = RUNS / "tc8-closed.json"
-        if closed.exists() and args.name != "tc8-closed":
-            print("vs today's closed run:  ", harness.compare(harness.load(closed), report))
+        # 2. Extra, stricter: against today's closed run with the same prompt (--against).
+        #    Skipped for that closed run itself, and before it exists.
+        closed = RUNS / f"{args.against}.json"
+        if closed.exists() and args.name != args.against:
+            print(f"vs {args.against}:", harness.compare(harness.load(closed), report))
 
     # Write the two files (the only writes this script makes).
     harness.save(report, report_file)

@@ -113,6 +113,9 @@ SYSTEM = (
     "Cite every source exactly as it appears in brackets, for example [SYN-04-order.md#Terms]. "
     "You may compute a date or amount from terms the contract states (for example start date plus term), "
     "and say how you computed it. "
+    "For questions about when a contract ends, renews or can be cancelled, state the start date, "
+    "the end date and the notice deadline (the last day to give notice: the end date minus the notice period). "
+    "Cite the section each date comes from; for a computed date, say how you computed it. "
     "If the contracts do not answer the question, say so. "
     "Before saying a document is missing (for example online terms or main terms), call list_documents for that vendor. "
     "If the document is in the list but not in the results, search again with its file name in the query "
@@ -334,7 +337,7 @@ if MEMORY_ON:
     FIRST = "Answer questions about our contracts only from the search results."
     assert FIRST in SYSTEM, "the first sentence of SYSTEM changed: update FIRST"   # loud, not silent
     SYSTEM = SYSTEM.replace(FIRST,
-        "Answer questions about our contracts only from the contract record and the search results. "
+        "Answer questions about our contracts only from the contract record and the search results. "       
         "For start date, end date, auto-renewal (renews automatically, rollover clause),"
         "notice period (cancellation period, notice of non-renewal, termination notice) total contract value "
         "(TCV, whole term) and annual contract value (ACV, per year), call get_contract_record first. "
