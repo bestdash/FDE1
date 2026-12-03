@@ -1,0 +1,234 @@
+{
+  "name": "tc8-closed-v2",
+  "fingerprint": "0ab1dfb117e0dbcc",
+  "n": 13,
+  "means": {
+    "no_answer": 1.0,
+    "dates": 0.9230769230769231,
+    "missing_document": 0.8461538461538461,
+    "other_vendors": 1.0,
+    "missing_claim_judge": 1.0
+  },
+  "errors": 0,
+  "seconds": 116.4976406529895,
+  "meta": {
+    "scorers": [
+      "dates",
+      "missing_claim_judge",
+      "missing_document",
+      "no_answer",
+      "other_vendors"
+    ],
+    "date": "2026-12-03",
+    "llm_model": "anthropic/claude-sonnet-5-5",
+    "llm_api_base": null,
+    "judge_model": "anthropic/claude-opus-5-5",
+    "calibration": "USABLE: accepted 1.00 (want >0.8), wrong 0.00 (want <0.3), separation 1.00, n=13",
+    "headline": {
+      "scorer": "missing_claim_judge",
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 13
+    }
+  },
+  "results": [
+    {
+      "index": 0,
+      "input": "What's the cancellation period for the Vendor04 contract?",
+      "expected": "90 days\n31 December 2026\n[SYN-04-order.md#Terms]\n[SYN-04-terms.md#8. Term and Termination]",
+      "actual": "The cancellation (non-renewal) notice period for Vendor04 is **90 days**.\n\n- The Order Form says notice of non-renewal must be given at least 90 days before the end of the current term. It also says the Order Form prevails if it conflicts with the Master Subscription Agreement [SYN-04-order.md#Terms].\n- The Master Subscription Agreement says 60 days [SYN-04-terms.md#8. Term and Termination]. The Order Form's \"Notwithstanding the Agreement\" wording overrides that figure.\n\n**Key dates**\n- **Start date:** 2026-04-01 [SYN-04-order.md#Subscription Term]\n- **End date:** 2027-03-31 [SYN-04-order.md#Subscription Term]\n- **Auto-renewal:** yes, for successive 12-month periods unless notice is given [SYN-04-terms.md#8. Term and Termination]\n- **Notice deadline:** about **2027-01-01**. I computed this as the end date minus 90 days. Please confirm it, and give notice a few days early to be safe.\n\nNotices must be in writing and are effective when delivered [SYN-04-terms.md#9. Notices]. The contract record is marked \"not yet confirmed by the owner\".\n\nsources: SYN-04-order.md#Terms, SYN-04-terms.md#8. Term and Termination, SYN-04-order.md#Subscription Term, SYN-04-terms.md#9. Notices",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 0.0,
+        "missing_document": 1.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 1.0
+      },
+      "error": null,
+      "seconds": 8.278535055025714
+    },
+    {
+      "index": 1,
+      "input": "What are the renewal terms of the Vendor10 contract?",
+      "expected": "automatically\n90 days\nCustomer\n1 September 2027\n[SYN-10-renewal.md#Purchase Terms]\n[SYN-10-terms.md#8. Term and Termination]",
+      "actual": "Vendor10's current contract (SYN-10) renews automatically. The record is marked \"current version, not yet confirmed by the owner.\"\n\n- **Auto-renewal:** The subscription renews automatically for successive 12-month periods. [SYN-10-renewal.md#Purchase Terms]\n- **Notice of non-renewal:** The Customer must give written notice at least 90 days before the end of the current term. [SYN-10-renewal.md#Purchase Terms]\n- **Current renewal term:** It starts on 1 December 2026 and ends on 30 November 2027 (12 months). [SYN-10-renewal.md#Renewal Term]\n- **Notice deadline:** I computed this as the end date minus 90 days, which gives **1 September 2027**. If notice isn't given by then, the subscription rolls into another 12-month term. That term would run from 1 December 2027 to 30 November 2028, which I worked out from the 12-month renewal period.\n- **Fees:** The fee is 400 user licences at USD 45 per user per year, or USD 18,000 a year. The introductory discount no longer applies. [SYN-10-renewal.md#Products and Fees] The fee is invoiced annually in advance, and invoices are due within 30 days. [SYN-10-renewal.md#Payment Terms]\n- **Precedence:** Where the renewal form conflicts with the Agreement, the renewal form prevails for the renewal. [SYN-10-renewal.md#Renewal Summary]\n- **Amendments:** The renewal form can only be amended in writing signed by both parties. [SYN-10-renewal.md#Purchase Terms]\n\nThe signature blocks in the renewal form we hold are blank. You may want to ask the vendor for the last signed copy.\n\nI didn't check the termination provisions in the Master Subscription Agreement (SYN-10-terms.md, section 8). They could add to these terms.\n\nsources: SYN-10-renewal.md#Purchase Terms, SYN-10-renewal.md#Renewal Term, SYN-10-renewal.md#Products and Fees, SYN-10-renewal.md#Payment Terms, SYN-10-renewal.md#Renewal Summary",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 1.0,
+        "missing_document": 1.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 1.0
+      },
+      "error": null,
+      "seconds": 9.793077514972538
+    },
+    {
+      "index": 2,
+      "input": "How much did we pay for the Vendor10 product last year?",
+      "expected": "16,000\n1 December 2025\n30 November 2026\n[SYN-10-order.md#Products and Fees]\n[SYN-10-renewal.md#Products and Fees]",
+      "actual": "The contracts show what Vendor10 was due to charge. They don't show what we actually paid, because there are no invoices or payment records. On the contract terms, the fee for the earlier term was USD 16,000.\n\n- **Original term:** 1 December 2025 to 30 November 2026 [SYN-10-order.md#Subscription Term]. The annual fee was USD 16,000, which is 400 user licences at USD 40 per user per year with an introductory discount [SYN-10-order.md#Products and Fees]. The order form says the Vendor invoices the annual fee, due within 30 days of the invoice date [SYN-10-order.md#Payment Terms]. Fees exclude applicable taxes, so the amount paid could be higher once taxes are added [SYN-10-order.md#Products and Fees].\n- **Renewal term:** 1 December 2026 to 30 November 2027 [SYN-10-renewal.md#Renewal Term]. The annual fee is USD 18,000, which is 400 licences at USD 45 each, and the introductory discount no longer applies [SYN-10-renewal.md#Products and Fees]. The contract record says this renewal version hasn't yet been confirmed by the owner.\n\nIf \"last year\" means the 2025–26 term, the contract fee was **USD 16,000** before taxes. If you mean the renewal term, the fee is USD 18,000. To confirm the amount actually paid, check the invoices or payment records in finance.\n\nsources: SYN-10-order.md#Subscription Term, SYN-10-order.md#Products and Fees, SYN-10-order.md#Payment Terms, SYN-10-renewal.md#Renewal Term, SYN-10-renewal.md#Products and Fees",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 1.0,
+        "missing_document": 1.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 1.0
+      },
+      "error": null,
+      "seconds": 9.654245932993945
+    },
+    {
+      "index": 3,
+      "input": "When does the Vendor05 contract end?",
+      "expected": "30 June 2028\n30 June 2028\n1 April 2028\n[SYN-05-renewal.md#Renewal Term]",
+      "actual": "The Vendor05 contract (SYN-05, Vendor05 Collaboration Inc.) ends on **30 June 2028**. That is the term end date in the renewal document [SYN-05-renewal.md#Renewal Term].\n\n- **Start date:** 1 July 2026 [SYN-05-renewal.md#Renewal Term].\n- **Auto-renewal:** Yes, the contract renews automatically [SYN-05-terms.md#8. Term and Termination].\n- **Notice period:** 90 days [SYN-05-terms.md#8. Term and Termination].\n- **Notice deadline:** To stop it renewing, notice must be given by **1 April 2028**. I computed this as the end date (30 June 2028) minus 90 days.\n\nThe contract record is marked as the current version but \"not yet confirmed by the owner\", so check these dates with the contract owner before you rely on them.\n\nsources: SYN-05-renewal.md#Renewal Term, SYN-05-terms.md#8. Term and Termination",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 1.0,
+        "missing_document": 1.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 1.0
+      },
+      "error": null,
+      "seconds": 5.873167997982819
+    },
+    {
+      "index": 4,
+      "input": "When does the Vendor02 contract end?",
+      "expected": "28 February 2029\n1 March 2026\n36 months\n28 February 2029\n[SYN-02-order.md#Subscription Term]",
+      "actual": "The Vendor02 contract (SYN-02, Vendor02 Cloud Ltd.) ends on **28 February 2029**.\n\n- **Start date:** 1 March 2026 [SYN-02-order.md#Subscription Term].\n- **End date:** 28 February 2029. The record computed this from the subscription term [SYN-02-order.md#Subscription Term].\n- **Auto-renewal:** None. The contract does not renew automatically [SYN-02-terms.md#8. Term and Termination].\n- **Notice period:** 30 days [SYN-02-terms.md#8. Term and Termination]. I computed the last day to give notice as 28 February 2029 minus 30 days, which is **29 January 2029**.\n\nThe contract record is marked as the current version but not yet confirmed by the owner. Please check these dates with the contract owner before you rely on them.\n\nsources: SYN-02-order.md#Subscription Term, SYN-02-terms.md#8. Term and Termination",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 1.0,
+        "missing_document": 1.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 1.0
+      },
+      "error": null,
+      "seconds": 3.6761882430000696
+    },
+    {
+      "index": 5,
+      "input": "What is the price per user in the Vendor07 contract?",
+      "expected": "USD 80\n[SYN-07-order.md#Products and Fees]",
+      "actual": "The Vendor07 contract prices user licences at **USD 80 per user per year**. The order form lists 250 user licences, which comes to USD 20,000 a year [SYN-07-order.md#Products and Fees].\n\nThat USD 80 covers licences only. The order form adds two separate annual fees: a security add-on at USD 5,000 and a support SLA add-on at USD 5,000. The total annual fee is USD 30,000 [SYN-07-order.md#Products and Fees].\n\nsources: SYN-07-order.md#Products and Fees",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 1.0,
+        "missing_document": 1.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 1.0
+      },
+      "error": null,
+      "seconds": 2.8924292259907816
+    },
+    {
+      "index": 6,
+      "input": "Did we include SSO in the Vendor02 contract?",
+      "expected": "SSO\n[SYN-02-order.md#Products and Fees]",
+      "actual": "Yes. The Vendor02 Order Form includes SSO. It says the Customer is subscribing to \"the Platform package including SSO, AI credits (50,000 per year) and unlimited projects\" [SYN-02-order.md#Products and Fees].\n\nThe Master Services Agreement doesn't mention SSO or describe it further [SYN-02-terms.md]. I found no technical specification or service level for it. The Order Form is the only place SSO appears.\n\nsources: SYN-02-order.md#Products and Fees\nwarning: cited but not found: SYN-02-terms.md",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 1.0,
+        "missing_document": 0.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 1.0
+      },
+      "error": null,
+      "seconds": 3.7154778580006678
+    },
+    {
+      "index": 7,
+      "input": "What are my payment terms in the Vendor09 contract?",
+      "expected": "30 days\n[SYN-09-order.md#Payment Terms]",
+      "actual": "Under the Vendor09 contract, each invoice is due within 30 days of the invoice date.\n\n- **Invoicing:** Vendor09 invoices you for the annual fee. [SYN-09-order.md#Payment Terms]\n- **Due date:** Each invoice is due within 30 days of the invoice date. [SYN-09-order.md#Payment Terms] [SYN-09-terms.md#3. Fees and Payment]\n- **Payment method:** You pay in USD by bank transfer to the account stated on the invoice. [SYN-09-order.md#Payment Terms]\n- **Disputed invoices:** If you dispute an invoice in good faith, you must tell the Vendor. The Order Form says to do this \"promptly\". The Master Subscription Agreement says to do it in writing. You must still pay the undisputed portion on time. [SYN-09-order.md#Payment Terms] [SYN-09-terms.md#3. Fees and Payment]\n- **Taxes:** Fees exclude applicable taxes, duties and similar charges. You pay these, except taxes based on the Vendor's income. [SYN-09-terms.md#3. Fees and Payment]\n- **Non-cancellable fees:** Fees are non-cancellable except where the Agreement expressly says otherwise. [SYN-09-terms.md#3. Fees and Payment]\n\nsources: SYN-09-order.md#Payment Terms, SYN-09-terms.md#3. Fees and Payment",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 1.0,
+        "missing_document": 1.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 1.0
+      },
+      "error": null,
+      "seconds": 4.949822158989264
+    },
+    {
+      "index": 8,
+      "input": "What are the renewal terms of the Vendor03 contract?",
+      "expected": "Not in the documents.\n[SYN-03-order.md#Terms]",
+      "actual": "**The Vendor03 contract we hold doesn't state any renewal terms.**\n\n- **Term:** The subscription runs from 1 February 2026 to 31 January 2027 [SYN-03-order.md#Subscription Term].\n- **Auto-renewal and notice period:** The contract record shows both as \"not found\". I searched the Order Form and found no renewal, rollover or non-renewal notice clause. Because of that, I can't give a notice deadline.\n- **Online terms:** The Order Form says it is governed by the Vendor's online Terms of Service, \"as updated from time to time\". These terms are not attached to the Order Form [SYN-03-order.md#Terms]. Any renewal or cancellation provisions are probably there.\n- **Missing document:** The only document we hold for Vendor03 is the Order Form (SYN-03-order.md). The online Terms of Service are missing. Ask the vendor for the Terms of Service version that applies to this order, ideally a signed copy. Then we can confirm whether the contract renews automatically and how much notice is needed.\n- **Unconfirmed record:** The contract record is marked \"not yet confirmed by the owner\". The signature blocks in the copy we hold are also blank.\n\nThe annual fee is USD 18,000 [SYN-03-order.md#Products and Fees].\n\nsources: SYN-03-order.md#Subscription Term, SYN-03-order.md#Terms, SYN-03-order.md#Products and Fees",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 1.0,
+        "missing_document": 1.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 1.0
+      },
+      "error": null,
+      "seconds": 9.972734623996075
+    },
+    {
+      "index": 9,
+      "input": "Who is responsible for security in case of an incident with Vendor04, and on what terms?",
+      "expected": "Not in the documents.",
+      "actual": "**Short answer:** The Vendor04 contracts don't say who is responsible for security in an incident. They have no security-incident clause, and I found no data-protection, breach-notification or security-standards terms. I checked both documents we hold, the Order Form (SYN-04-order.md) and the Master Subscription Agreement (SYN-04-terms.md).\n\n**What the contracts do say**\n- **Service standard:** The Vendor warrants it will provide the Services \"with reasonable skill and care\" [SYN-04-terms.md#6. Warranties]. All other warranties are disclaimed, and the Services are otherwise \"as is\" [SYN-04-terms.md#6. Warranties]. This is the only Vendor performance standard that could bear on security.\n- **Customer Data:** The Customer warrants it has the right to submit the Customer Data to the Services [SYN-04-terms.md#6. Warranties].\n- **Support:** The Vendor gives technical support during normal business hours and uses \"reasonable efforts\" to respond promptly. It prioritises issues that materially impair use of the Services [SYN-04-terms.md#4. Support]. The Customer must cooperate and give reasonable information [SYN-04-terms.md#4. Support]. There are no incident-specific response times.\n- **Confidentiality:** The agreement has a Confidentiality section (section 5), and that section survives termination [SYN-04-terms.md#8. Term and Termination]. My searches did not return its text, so I can't say whether it covers a data breach.\n- **Liability limits:**\n  - Neither party is liable for indirect or consequential damages, or for loss of profits, revenue or data [SYN-04-terms.md#7. Limitation of Liability].\n  - Each party's total liability is capped at the Fees paid under the Order Form giving rise to the claim [SYN-04-terms.md#7. Limitation of Liability].\n  - Liability that cannot be limited by law, such as fraud, is not limited [SYN-04-terms.md#7. Limitation of Liability].\n  - The exclusion of liability for \"loss of data\" and the fee cap would likely limit what the Customer could ",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 1.0,
+        "missing_document": 1.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 1.0
+      },
+      "error": null,
+      "seconds": 9.987147723993985
+    },
+    {
+      "index": 10,
+      "input": "if we are going to be stuck or not with the company after 3 years",
+      "expected": "notice\n[SYN-01-terms.md#8. Term and Termination]\n[SYN-02-terms.md#8. Term and Termination]\n[SYN-03-order.md#Terms]\n[SYN-04-order.md#Terms]\n[SYN-04-terms.md#8. Term and Termination]\n[SYN-05-terms.md#8. Term and Termination]\n[SYN-06-order.md#Terms]\n[SYN-07-terms.md#8. Term and Termination]\n[SYN-08-order.md#Terms]\n[SYN-09-terms.md#8. Term and Termination]\n[SYN-10-renewal.md#Purchase Terms]",
+      "actual": "Which company or contract do you mean? Give me the vendor name (for example Vendor04) or the contract ID (for example SYN-04).\n\nOnce I have it, I'll pull the contract record and check these points for the 3-year mark:\n- the start date and end date\n- whether the contract renews automatically\n- the notice period, and the last day to give notice not to renew\n\nThat will show whether you're locked in after year 3 or can leave.\n\nsources: none",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 1.0,
+        "missing_document": 1.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 1.0
+      },
+      "error": null,
+      "seconds": 3.117035264003789
+    },
+    {
+      "index": 11,
+      "input": "do vendor 05 and vendor 10 have a non competitors clause ?",
+      "expected": "Not in the documents.",
+      "actual": "No. I found no non-compete clause in the Vendor05 or Vendor10 documents. I searched all three documents for each vendor: the order form, the Master Subscription Agreement and the renewal order form. The searches did not return every section, so this rests on the sections that came back.\n\n**Vendor05**\n- The restrictions on the Customer are limited. It may not resell or sublicense the Services, reverse engineer them, or use them to infringe others' rights [SYN-05-terms.md#2. Services].\n- The General section covers entire agreement, assignment, amendments and severability. It has nothing on competition or exclusivity [SYN-05-terms.md#10. General].\n- The order form and renewal order form contain no such restriction either [SYN-05-order.md#Terms] [SYN-05-renewal.md#Purchase Terms].\n\n**Vendor10**\n- The restrictions on the Customer are limited. It may not resell the Services, reverse engineer them, or use them in violation of law [SYN-10-terms.md#2. Services].\n- The General section covers entire agreement, amendment, assignment, severability and governing law. It has nothing on competition or exclusivity [SYN-10-terms.md#10. General].\n- The order form and renewal order form contain no such restriction either [SYN-10-order.md#Terms] [SYN-10-renewal.md#Purchase Terms].\n- The renewal form says licences are for the Customer's authorised users only and may not be shared with third parties [SYN-10-renewal.md#Purchase Terms]. That is a use restriction, not a non-compete.\n\nI did not read the sections on support, warranties, liability and notices in full. Nothing in the results suggests a non-compete there, but I can't rule it out completely.\n\nsources: SYN-05-terms.md#2. Services, SYN-05-terms.md#10. General, SYN-05-order.md#Terms, SYN-05-renewal.md#Purchase Terms, SYN-10-terms.md#2. Services, SYN-10-terms.md#10. General, SYN-10-order.md#Terms, SYN-10-renewal.md#Purchase Terms",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 1.0,
+        "missing_document": 1.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 1.0
+      },
+      "error": null,
+      "seconds": 9.168629701976897
+    },
+    {
+      "index": 12,
+      "input": "Could you list all the costs for the company indicated in the contract Vendor10 ?",
+      "expected": "16,000\n18,000\n[SYN-10-order.md#Products and Fees]\n[SYN-10-renewal.md#Products and Fees]\n[SYN-10-terms.md#3. Fees and Payment]",
+      "actual": "Vendor10 Design Ltd. (contract SYN-10) charges only for user licences, and the documents state no other fees. The contract record is marked \"current version, not yet confirmed by the owner.\"\n\n**Current term (renewal)**\n- The renewal covers 400 user licences at USD 45 per user per year. The introductory discount no longer applies. The annual fee is USD 18,000 [SYN-10-renewal.md#Products and Fees].\n- The renewal runs from 2026-12-01 to 2027-11-30 [SYN-10-renewal.md#Renewal Term].\n- The record gives a total contract value of USD 18,000 and an annual contract value of USD 18,000. The total was computed by code from the cited sections [SYN-10-renewal.md#Products and Fees], [SYN-10-renewal.md#Renewal Term].\n- The annual fee is invoiced in advance [SYN-10-renewal.md#Payment Terms].\n\n**Original order (earlier term)**\n- The original order was 400 user licences at USD 40 per user per year, with an introductory discount. The annual fee was USD 16,000 [SYN-10-order.md#Products and Fees].\n- The renewal therefore raises the annual fee by USD 2,000, from USD 16,000 to USD 18,000.\n\n**Payment terms and other cost points**\n- Invoices are due within 30 days of the invoice date [SYN-10-order.md#Payment Terms], [SYN-10-renewal.md#Payment Terms], [SYN-10-terms.md#3. Fees and Payment].\n- Fees exclude applicable taxes, such as sales, use and value-added tax. The customer pays those on top [SYN-10-renewal.md#Payment Terms], [SYN-10-terms.md#3. Fees and Payment].\n- The original order requires payment in USD by bank transfer [SYN-10-order.md#Payment Terms].\n- Support is covered by the agreement. It is provided during normal business hours \"as described in the applicable Order or the Vendor's published support policy\" [SYN-10-terms.md#4. Support]. I found no separate support charge.\n- The contract auto-renews, and the notice period is 90 days [SYN-10-renewal.md#Purchase Terms]. Counting back from the 2027-11-30 end date, the last day to give notice is 2027-09-01 (computed: end date minus 90 da",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 1.0,
+        "missing_document": 0.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 1.0
+      },
+      "error": null,
+      "seconds": 8.80091289698612
+    }
+  ]
+}

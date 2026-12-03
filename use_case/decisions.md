@@ -191,3 +191,34 @@ Injection regression: TC6 ran the attacks on the local Ollama model with `attack
 | What to fine-tune | The answer shape for date questions: always state the end date, the notice deadline and the start date, with citations | Teaching the search habit (when to keep searching); fine-tuning date arithmetic | 5 of 8 failures are left-out dates, and the facts are in the record the model already reads. Shape is what a small model learns from a few examples (Session 15: 0 of 4 to 4 of 4 in 161 s on the CPU). The search habit needs whole multi-step tool conversations as training data, too slow to train on a CPU this week. Date arithmetic belongs in code, which already computes values from cited sections | A GPU makes training on tool conversations feasible, or the prompt alone closes the date gap |
 | Prompt before training | Add a "state these dates" rule and measure it first, as "Open, prompted v2" | Training straight away | The fine-tune has to beat the best prompt, not the first one | |
 | Production model | The closed model (Claude Sonnet 5.5) stays: the sponsor wants a frontier model for now | Hybrid routing (small model for simple date questions, Claude for the rest) | Sponsor's choice. The open model is 0.15 lower on the headline and fails 5 of 13 date checks | The sponsor sees the cost (0 USD in API fees against about 20 USD per 1k requests) and data-location numbers and asks for a cheaper or local option |
+
+## Week 8: the date rule, both models (v2, Dec 3)
+
+One sentence added to the shared system prompt (`SYSTEM` in `retrieval.py`, commit f006ad6): for questions about when a contract ends, renews or can be cancelled, state the start date, the end date and the notice deadline (the end date minus the notice period), with the cited section, and say how a computed date was computed. Same 13 cases, same scorers, judge Claude Opus 5.5 (USABLE). This is now the app's prompt, so the v2 numbers replace v1 in the four-number table; v1 above is the "before".
+
+| | Closed v1 | Closed v2 | Open v1 | Open v2 |
+| --- | --- | --- | --- | --- |
+| Headline: false "missing" claims judge (0 to 1, higher is better) | 1.000 | 1.000 | 0.846 | 0.769 (95% range 0.538 to 1.000) |
+| Dates (0 to 1) | 0.923 | 0.923 | 0.615 | 0.615 |
+| Missing document (0 to 1) | 1.000 | 0.846 | 0.923 | 1.000 |
+| Questions answered after 1 tool call (of 13) | 3 | 2 | 12 | 12 |
+| Cost per 1k requests | about 20 USD | about 20 USD (mean 6,487 tokens in, 733 out) | 0 USD API, about 3.7 h of one laptop | 0 USD API, about 5.3 h of one laptop (19.0 s per question) |
+| p95 latency (nearest rank: the slowest of 13) | 12.8 s | 10.0 s | 34.3 s | 50.9 s |
+
+Sources: `runs/tc8-closed-v2.json`, `runs/tc8-closed-v2-tokens.jsonl`, `runs/tc8-open-prompted-v2.json`, `runs/tc8-open-prompted-v2-tokens.jsonl`.
+
+`harness.compare()`:
+
+- Closed v2 against Week 4 `baseline.json`: PASS. Against closed v1: REGRESSION (missing document -0.154).
+- Open v2 against Week 4 `baseline.json`: `REGRESSION  week4-baseline → tc8-open-prompted-v2  [dates -0.231  missing_claim_judge +0.077  missing_document +0.154  no_answer +0.000  other_vendors +0.154]`
+- Open v2 against closed v2: `REGRESSION  tc8-closed-v2 → tc8-open-prompted-v2  [dates -0.308  missing_claim_judge -0.231  missing_document +0.154  no_answer +0.000  other_vendors +0.000]`
+
+What the rule did:
+
+- Closed: now states all three dates and searched more on Vendor04 (2 tool calls instead of 1), but still gives the Vendor04 notice deadline as 2027-01-01. 90 days before 31 March 2027 is 31 December 2026. A formula in the prompt did not fix the arithmetic: date arithmetic belongs in code.
+- Closed, missing document 0.846: a scorer false positive, not a wrong answer. The SSO answer says "Yes" from the order form, then "The Master Services Agreement doesn't mention SSO ... I found no technical specification" in one paragraph; `missing_document` fails any line with "I found no" and "agreement". Open decision: report as known, or fix the scorer and re-score every column.
+- Open: 0 of 5 date cases fixed; the Vendor04 answer is word for word the v1 answer. It followed the citation part (Vendor05 and Vendor02 now cite their sections) and now declines the security question correctly, but ignored "state the notice deadline and the start date". One new false "missing" claim (costs: "no other costs were found in the contract record"). On 13 cases one case moves a score by 0.077, so the headline change is within noise.
+
+| Decision | Chosen | Rejected | Why | Would switch if |
+| --- | --- | --- | --- | --- |
+| Is prompting enough for the open model? | No: fine-tune the date answer shape (Milestones 5 to 7) | Further prompt rewording | The same rule that Claude follows changed none of the open model's date answers, and the existing "search again" rules were already ignored in v1. Prompting has reached its limit for this model | A larger open model follows the rule without training |

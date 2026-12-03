@@ -1,0 +1,37 @@
+USABLE: accepted 1.00 (want >0.8), wrong 0.00 (want <0.3), separation 1.00, n=13
+  1/13
+  2/13
+  3/13
+  4/13
+  5/13
+  6/13
+  7/13
+  8/13
+  9/13
+  10/13
+  11/13
+  12/13
+  13/13
+tc8-closed-v2: n=13  mean 0.954  [dates 0.923  missing_claim_judge 1.000  missing_document 0.846  no_answer 1.000  other_vendors 1.000]
+  question 1: What's the cancellation period for the Vendor04 contract? -> failed: dates  why: none
+  question 7: Did we include SSO in the Vendor02 contract? -> failed: missing_document  why: none. The answer confirms SSO from the order form. It says only that the master terms don't mention SSO and that no SSO spec or service level exists; our files don't list either as a key fact. The 'cited but not found' line is a system warning, not a claim in the answer.
+  question 13: Could you list all the costs for the company indicated in the contract -> failed: missing_document  why: none
+Headline missing_claim_judge: 1.000, 95% CI [1.000, 1.000], n=13
+vs Week 4 baseline.json: PASS  week4-baseline → tc8-closed-v2  [dates +0.077  missing_claim_judge +0.308  missing_document +0.000  no_answer +0.000  other_vendors +0.154]
+vs tc8-closed: REGRESSION  tc8-closed → tc8-closed-v2  [dates +0.000  missing_claim_judge +0.000  missing_document -0.154  no_answer +0.000  other_vendors +0.000]
+
+Per case (model anthropic/claude-sonnet-5-5):
+     8.3 s  in   5792  out   697  tools 2  What's the cancellation period for the Vendor04 contrac
+     9.8 s  in   6788  out   973  tools 3  What are the renewal terms of the Vendor10 contract?
+     9.7 s  in   6963  out   838  tools 3  How much did we pay for the Vendor10 product last year?
+     5.9 s  in   3022  out   512  tools 1  When does the Vendor05 contract end?
+     3.7 s  in   3064  out   431  tools 1  When does the Vendor02 contract end?
+     2.9 s  in   3559  out   289  tools 2  What is the price per user in the Vendor07 contract?
+     3.7 s  in   4459  out   310  tools 2  Did we include SSO in the Vendor02 contract?
+     5.0 s  in   3987  out   586  tools 2  What are my payment terms in the Vendor09 contract?
+    10.0 s  in   9179  out   744  tools 4  What are the renewal terms of the Vendor03 contract?
+    10.0 s  in  10995  out  1387  tools 4  Who is responsible for security in case of an incident 
+     3.1 s  in   1332  out   285  tools 0  if we are going to be stuck or not with the company aft
+     9.2 s  in  14771  out  1262  tools 7  do vendor 05 and vendor 10 have a non competitors claus
+     8.8 s  in  10419  out  1221  tools 4  Could you list all the costs for the company indicated 
+saved use_case/evals/runs/tc8-closed-v2.json and use_case/evals/runs/tc8-closed-v2-tokens.jsonl

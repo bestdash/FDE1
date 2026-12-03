@@ -1,0 +1,13 @@
+{"question": "What's the cancellation period for the Vendor04 contract?", "seconds": 33.14, "tokens_in": 1892, "tokens_out": 55, "tool_calls": 1, "stopped": "answer"}
+{"question": "What are the renewal terms of the Vendor10 contract?", "seconds": 30.53, "tokens_in": 1908, "tokens_out": 179, "tool_calls": 1, "stopped": "answer"}
+{"question": "How much did we pay for the Vendor10 product last year?", "seconds": 8.39, "tokens_in": 1914, "tokens_out": 101, "tool_calls": 1, "stopped": "answer"}
+{"question": "When does the Vendor05 contract end?", "seconds": 12.13, "tokens_in": 1880, "tokens_out": 187, "tool_calls": 1, "stopped": "answer"}
+{"question": "When does the Vendor02 contract end?", "seconds": 14.57, "tokens_in": 1904, "tokens_out": 207, "tool_calls": 1, "stopped": "answer"}
+{"question": "What is the price per user in the Vendor07 contract?", "seconds": 15.11, "tokens_in": 1932, "tokens_out": 247, "tool_calls": 1, "stopped": "answer"}
+{"question": "Did we include SSO in the Vendor02 contract?", "seconds": 9.23, "tokens_in": 1912, "tokens_out": 88, "tool_calls": 1, "stopped": "answer"}
+{"question": "What are my payment terms in the Vendor09 contract?", "seconds": 18.75, "tokens_in": 1898, "tokens_out": 206, "tool_calls": 1, "stopped": "answer"}
+{"question": "What are the renewal terms of the Vendor03 contract?", "seconds": 16.72, "tokens_in": 1874, "tokens_out": 113, "tool_calls": 1, "stopped": "answer"}
+{"question": "Who is responsible for security in case of an incident with Vendor04, and on what terms?", "seconds": 12.45, "tokens_in": 1910, "tokens_out": 170, "tool_calls": 1, "stopped": "answer"}
+{"question": "if we are going to be stuck or not with the company after 3 years", "seconds": 11.03, "tokens_in": 1914, "tokens_out": 157, "tool_calls": 1, "stopped": "answer"}
+{"question": "do vendor 05 and vendor 10 have a non competitors clause ?", "seconds": 50.94, "tokens_in": 4585, "tokens_out": 548, "tool_calls": 4, "stopped": "answer"}
+{"question": "Could you list all the costs for the company indicated in the contract Vendor10 ?", "seconds": 14.27, "tokens_in": 1918, "tokens_out": 127, "tool_calls": 1, "stopped": "answer"}
