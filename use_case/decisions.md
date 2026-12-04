@@ -222,3 +222,33 @@ What the rule did:
 | Decision | Chosen | Rejected | Why | Would switch if |
 | --- | --- | --- | --- | --- |
 | Is prompting enough for the open model? | No: fine-tune the date answer shape (Milestones 5 to 7) | Further prompt rewording | The same rule that Claude follows changed none of the open model's date answers, and the existing "search again" rules were already ignored in v1. Prompting has reached its limit for this model | A larger open model follows the rule without training |
+
+## Week 8: the fine-tune and the rank sweep (Dec 4)
+
+What it learns: given a question about when a contract ends, renews or can be cancelled, plus the contract record the agent reads, write the answer with the end date, start date, renewal and notice deadline, each with its cited section. Prompting did not get the open model there (v2 above).
+
+- Base model: `Qwen/Qwen2.5-0.5B-Instruct`, revision `7ae557604adf67be50417f59c2c2f167def9a775`, Apache 2.0 (commercial use allowed; unlike `qwen2.5:3b`, Qwen Research License). Geometry: `Qwen2ForCausalLM`, 24 layers, hidden size 896.
+- Data: `use_case/finetune/make_data.py` (fixed seed). 80 training rows on made-up vendors SYN-11 to SYN-90, sha256 `ec7072bd93c7ff6d26fb28393b5049911b5a452601d94cffb0ab72f9f430d85c`; 20 held-out rows on other vendors (SYN-91 to SYN-99, and the real SYN-01 and SYN-06). No eval vendor (Vendor02, 03, 04, 05, 07, 09, 10) and no held-out vendor in the training file (checked with grep). Labels written by code from one hand-written template, so every notice deadline in them is right.
+- Training: `use_case/finetune/train.py`, the Session 15 CPU recipe (LoRA on `q_proj` and `v_proj`, prompt masked with -100, batch 2 with 4 accumulation steps), on a laptop CPU.
+- Held-out check: `use_case/finetune/eval_heldout.py`. A row passes when every date and every cited section of the label is in the answer. Pass line, set before any passing run: at least 17 of 20 rows pass and at least 8 of the 9 deadlines are right.
+
+| Run | Rank | Learning rate, epochs | Trainable parameters | Adapter | Training time | Loss last | Held-out passed (of 20) | Deadline right (of 9) | Passes the line? |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| base | none | - | 0 | - | - | - | 0 | 0 | no |
+| run 1 | 8 | 2e-4, 3 | 540,672 (0.109%) | 2.2 MB | 726 s | 0.418 | 0 | 0 | no |
+| run 2 | 8 | 1e-3, 5 | 540,672 (0.109%) | 2.2 MB | 1,540 s | 0.011 | 15 | 4 | no |
+| run 3 | 4 | 1e-3, 5 | 270,336 (0.055%) | 1.1 MB | 1,693 s | 0.016 | 17 | 6 | no: rows yes, deadlines no |
+
+Sources: `use_case/finetune/results/*.json`, `use_case/finetune/adapters/*/run.json`. Ranks 2 and 16 not tested.
+
+What the runs show:
+
+- The Session 15 recipe under-trained this task: run 1 still had loss 0.42 and 0 of 20. Our answers are about 150 tokens with exact citations, far longer than the S15 tickets. A five times higher learning rate and 5 epochs fixed the shape.
+- The shape is learned: citations right in 20 of 20 at both ranks, and every row without auto-renewal passes.
+- The arithmetic is not: all failures are notice deadlines. Rank 4 gets the 30-day deadlines right and fails the 60 and 90-day ones (end 2026-12-31 minus 90 days: it writes 2026-11-30, right is 2026-10-02). The same lesson as Claude's Vendor04 answer with the prompt rule.
+
+| Decision | Chosen | Rejected | Why | Would switch if |
+| --- | --- | --- | --- | --- |
+| Rank | 4 (`adapters/r4-lr1e3`) | 8 | The smallest rank tested, and at least as good as rank 8 on the held-out rows (17 of 20 against 15, 6 of 9 deadlines against 4), with half the trainable parameters and half the adapter size. With 20 held-out rows, 2 rows is a small difference: "at least as good", not proof of better | A larger held-out set shows rank 8 clearly ahead |
+| Pass line | Kept as set: the adapter does not pass (deadlines 6 of 9, line 8 of 9) | Lowering the line after seeing the results | Moving the line to fit the model would make the result meaningless | |
+| What would close the gap | A notice deadline computed by code in the contract record, so the model copies it instead of calculating it | More epochs or a bigger rank for arithmetic | Neither a prompt (Claude) nor a fine-tune (Qwen 0.5B) made date arithmetic reliable; deterministic steps belong in code, and the app already computes the contract values that way | |

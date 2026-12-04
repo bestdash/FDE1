@@ -1,0 +1,20 @@
+{
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "rank": 8,
+  "alpha": 16,
+  "target_modules": [
+    "q_proj",
+    "v_proj"
+  ],
+  "epochs": 3,
+  "steps": 30,
+  "seconds": 725.8,
+  "loss_first": 0.9434702396392822,
+  "loss_last": 0.41807135939598083,
+  "trainable_params": 540672,
+  "total_params": 494573440,
+  "data_path": "use_case/finetune/train.jsonl",
+  "data_rows": 80,
+  "data_sha256": "ec7072bd93c7ff6d26fb28393b5049911b5a452601d94cffb0ab72f9f430d85c"
+}

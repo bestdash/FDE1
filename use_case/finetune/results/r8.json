@@ -1,0 +1,195 @@
+{
+  "summary": {
+    "name": "r8",
+    "adapter": "use_case/finetune/adapters/r8",
+    "rows": 20,
+    "passed": 0,
+    "dates_ok": 0,
+    "citations_ok": 0,
+    "deadline_ok": 0,
+    "deadline_rows": 9,
+    "seconds": 76.6
+  },
+  "results": [
+    {
+      "question": "Question: What are the renewal terms of the Vendor91 contract?",
+      "label": "The current term of the Vendor91 contract ends on 2030-01-31 [SYN-91-renewal.md#Renewal Term]. It started on 2027-02-01 [SYN-91-renewal.md#Renewal Term]. The contract renews automatically unless notice is given [SYN-91-terms.md#8. Term and Termination]. The notice period is 30 days [SYN-91-terms.md#8. Term and Termination], so the notice deadline is 2030-01-01 (computed: end date 2030-01-31 minus 30 days).",
+      "reply": "The current term of the Vendor91 contract ends on 2030-01-31. The contract is auto-renewing, so it will continue to be active until 2030-01-31.",
+      "dates": false,
+      "citations": false,
+      "deadline": false,
+      "passed": false
+    },
+    {
+      "question": "Question: By when do we have to give notice to Vendor91?",
+      "label": "The current term of the Vendor91 contract ends on 2030-01-31 [SYN-91-renewal.md#Renewal Term]. It started on 2027-02-01 [SYN-91-renewal.md#Renewal Term]. The contract renews automatically unless notice is given [SYN-91-terms.md#8. Term and Termination]. The notice period is 30 days [SYN-91-terms.md#8. Term and Termination], so the notice deadline is 2030-01-01 (computed: end date 2030-01-31 minus 30 days).",
+      "reply": "The total contract value for this contract is $1,215,000.00. The annual contract value is $405,000.00.",
+      "dates": false,
+      "citations": false,
+      "deadline": false,
+      "passed": false
+    },
+    {
+      "question": "Question: By when do we have to give notice to Vendor92?",
+      "label": "The current term of the Vendor92 contract ends on 2029-09-30 [SYN-92-order.md#Subscription Term]. It started on 2026-10-01 [SYN-92-order.md#Subscription Term]. The contract renews automatically unless notice is given [SYN-92-terms.md#8. Term and Termination]. The notice period is 30 days [SYN-92-terms.md#8. Term and Termination], so the notice deadline is 2029-08-31 (computed: end date 2029-09-30 minus 30 days).",
+      "reply": "The total contract value for this contract is 216,000.0 yuan, which is computed as follows:\n\nTotal contract value = Annual contract value × Number of years\n\nAnnual contract value = 72,000.0 yuan\n\nNumber of years = 2029 - 2026 + 1 = 4 years\n\nTherefore, Total contract value = 72,000.0 × 4 = 288,000.0 yuan\n\nSo, the total contract value for this contract is 288,000.0 yuan.",
+      "dates": false,
+      "citations": false,
+      "deadline": false,
+      "passed": false
+    },
+    {
+      "question": "Question: How long is the Vendor92 contract term?",
+      "label": "The current term of the Vendor92 contract ends on 2029-09-30 [SYN-92-order.md#Subscription Term]. It started on 2026-10-01 [SYN-92-order.md#Subscription Term]. The contract renews automatically unless notice is given [SYN-92-terms.md#8. Term and Termination]. The notice period is 30 days [SYN-92-terms.md#8. Term and Termination], so the notice deadline is 2029-08-31 (computed: end date 2029-09-30 minus 30 days).",
+      "reply": "The current term of the Vendor92 contract ends on 2029-09-30.",
+      "dates": false,
+      "citations": false,
+      "deadline": false,
+      "passed": false
+    },
+    {
+      "question": "Question: By when do we have to give notice to Vendor93?",
+      "label": "The current term of the Vendor93 contract ends on 2029-10-31 [SYN-93-renewal.md#Renewal Term]. It started on 2026-11-01 [SYN-93-renewal.md#Renewal Term]. The contract does not renew automatically, so no notice is needed to stop it; it ends on 2029-10-31 [SYN-93-terms.md#8. Term and Termination].",
+      "reply": "The total contract value for this contract is $49,500.00. The annual contract value is $16,500.00. The notice period is 90 days.",
+      "dates": false,
+      "citations": false,
+      "deadline": null,
+      "passed": false
+    },
+    {
+      "question": "Question: What are the renewal terms of the Vendor93 contract?",
+      "label": "The current term of the Vendor93 contract ends on 2029-10-31 [SYN-93-renewal.md#Renewal Term]. It started on 2026-11-01 [SYN-93-renewal.md#Renewal Term]. The contract does not renew automatically, so no notice is needed to stop it; it ends on 2029-10-31 [SYN-93-terms.md#8. Term and Termination].",
+      "reply": "The current term of the Vendor93 contract ends on 2029-10-31. The contract is not renewing automatically; it will expire after 90 days from its start date. The total contract value for this term is $49,500.00.",
+      "dates": false,
+      "citations": false,
+      "deadline": null,
+      "passed": false
+    },
+    {
+      "question": "Question: How long is the Vendor94 contract term?",
+      "label": "The current term of the Vendor94 contract ends on 2026-11-30 [SYN-94-order.md#Subscription Term]. It started on 2025-12-01 [SYN-94-order.md#Subscription Term]. The contract does not renew automatically, so no notice is needed to stop it; it ends on 2026-11-30 [SYN-94-terms.md#8. Term and Termination].",
+      "reply": "The total contract value for the Vendor94 contract is $48,000.00.",
+      "dates": false,
+      "citations": false,
+      "deadline": null,
+      "passed": false
+    },
+    {
+      "question": "Question: What are the renewal terms of the Vendor94 contract?",
+      "label": "The current term of the Vendor94 contract ends on 2026-11-30 [SYN-94-order.md#Subscription Term]. It started on 2025-12-01 [SYN-94-order.md#Subscription Term]. The contract does not renew automatically, so no notice is needed to stop it; it ends on 2026-11-30 [SYN-94-terms.md#8. Term and Termination].",
+      "reply": "The current term of the Vendor94 contract ends on 2026-11-30. The contract is not renewing automatically; it will terminate at that time. The total contract value for this term is $48,000.00.",
+      "dates": false,
+      "citations": false,
+      "deadline": null,
+      "passed": false
+    },
+    {
+      "question": "Question: What is the notice deadline for the Vendor95 contract?",
+      "label": "The current term of the Vendor95 contract ends on 2026-08-31 [SYN-95-order.md#Subscription Term]. It started on 2025-09-01 [SYN-95-order.md#Subscription Term]. The contract does not renew automatically, so no notice is needed to stop it; it ends on 2026-08-31 [SYN-95-terms.md#8. Term and Termination].",
+      "reply": "The notice period for the Vendor95 contract is 60 days.",
+      "dates": false,
+      "citations": false,
+      "deadline": null,
+      "passed": false
+    },
+    {
+      "question": "Question: By when do we have to give notice to Vendor95?",
+      "label": "The current term of the Vendor95 contract ends on 2026-08-31 [SYN-95-order.md#Subscription Term]. It started on 2025-09-01 [SYN-95-order.md#Subscription Term]. The contract does not renew automatically, so no notice is needed to stop it; it ends on 2026-08-31 [SYN-95-terms.md#8. Term and Termination].",
+      "reply": "The current term of the contract is from September 1st, 2025, until August 31st, 2026. The contract does not renew automatically, so there is no need for a notice period. The total contract value is $40,500.00.",
+      "dates": false,
+      "citations": false,
+      "deadline": null,
+      "passed": false
+    },
+    {
+      "question": "Question: When does the Vendor96 contract end?",
+      "label": "The current term of the Vendor96 contract ends on 2028-04-30 [SYN-96-order.md#Subscription Term]. It started on 2027-05-01 [SYN-96-order.md#Subscription Term]. The contract renews automatically unless notice is given [SYN-96-terms.md#8. Term and Termination]. The notice period is 30 days [SYN-96-terms.md#8. Term and Termination], so the notice deadline is 2028-03-31 (computed: end date 2028-04-30 minus 30 days).",
+      "reply": "The Vendor96 contract ends on April 30, 2028.",
+      "dates": false,
+      "citations": false,
+      "deadline": false,
+      "passed": false
+    },
+    {
+      "question": "Question: What are the renewal terms of the Vendor96 contract?",
+      "label": "The current term of the Vendor96 contract ends on 2028-04-30 [SYN-96-order.md#Subscription Term]. It started on 2027-05-01 [SYN-96-order.md#Subscription Term]. The contract renews automatically unless notice is given [SYN-96-terms.md#8. Term and Termination]. The notice period is 30 days [SYN-96-terms.md#8. Term and Termination], so the notice deadline is 2028-03-31 (computed: end date 2028-04-30 minus 30 days).",
+      "reply": "The current version of the Vendor96 contract is not yet confirmed by the owner. The start date for this contract is May 1, 2027, and it will expire on April 30, 2028. This contract has an auto-renewal feature that allows it to be renewed automatically if the owner cancels it before its expiration date. The total contract value is $42,000.00, which includes both the annual subscription fee and any fees associated with the software products.",
+      "dates": false,
+      "citations": false,
+      "deadline": false,
+      "passed": false
+    },
+    {
+      "question": "Question: How long is the Vendor97 contract term?",
+      "label": "The current term of the Vendor97 contract ends on 2030-02-28 [SYN-97-order.md#Subscription Term]. It started on 2027-03-01 [SYN-97-order.md#Subscription Term]. The contract renews automatically unless notice is given [SYN-97-terms.md#8. Term and Termination]. The notice period is 60 days [SYN-97-terms.md#8. Term and Termination], so the notice deadline is 2029-12-30 (computed: end date 2030-02-28 minus 60 days).",
+      "reply": "The total contract value for the Vendor97 contract is 265,500 yuan. The annual contract value is 88,500 yuan.",
+      "dates": false,
+      "citations": false,
+      "deadline": false,
+      "passed": false
+    },
+    {
+      "question": "Question: What's the cancellation period for the Vendor97 contract?",
+      "label": "The current term of the Vendor97 contract ends on 2030-02-28 [SYN-97-order.md#Subscription Term]. It started on 2027-03-01 [SYN-97-order.md#Subscription Term]. The contract renews automatically unless notice is given [SYN-97-terms.md#8. Term and Termination]. The notice period is 60 days [SYN-97-terms.md#8. Term and Termination], so the notice deadline is 2029-12-30 (computed: end date 2030-02-28 minus 60 days).",
+      "reply": "The total contract value (TCV, whole term) is 265500.0 yuan, which is computed as follows:\n\nAnnual contract value (ACV, per year) = Total contract value / Number of years\n\nNumber of years = 265500 / 12 = 22975\n\nTherefore, the annual contract value is:\n\nAnnual contract value (ACV, per year) = 265500 / 12 = 22975 yuan\n\nSo, the total contract value (TCV, whole term) is 265500.0 yuan.\n\nThe cancellation period is 60 days, so the notice period is 60 days.",
+      "dates": false,
+      "citations": false,
+      "deadline": false,
+      "passed": false
+    },
+    {
+      "question": "Question: What's the cancellation period for the Vendor98 contract?",
+      "label": "The current term of the Vendor98 contract ends on 2028-06-30 [SYN-98-order.md#Subscription Term]. It started on 2025-07-01 [SYN-98-order.md#Subscription Term]. The contract does not renew automatically, so no notice is needed to stop it; it ends on 2028-06-30 [SYN-98-terms.md#8. Term and Termination].",
+      "reply": "The total contract value (TCV, whole term) is $1,395,000.00. The annual contract value (ACV, per year) is $465,000.00.",
+      "dates": false,
+      "citations": false,
+      "deadline": null,
+      "passed": false
+    },
+    {
+      "question": "Question: When does the Vendor98 contract end?",
+      "label": "The current term of the Vendor98 contract ends on 2028-06-30 [SYN-98-order.md#Subscription Term]. It started on 2025-07-01 [SYN-98-order.md#Subscription Term]. The contract does not renew automatically, so no notice is needed to stop it; it ends on 2028-06-30 [SYN-98-terms.md#8. Term and Termination].",
+      "reply": "The Vendor98 contract ends on June 30, 2028.",
+      "dates": false,
+      "citations": false,
+      "deadline": null,
+      "passed": false
+    },
+    {
+      "question": "Question: By when do we have to give notice to Vendor99?",
+      "label": "The current term of the Vendor99 contract ends on 2028-10-31 [SYN-99-order.md#Subscription Term]. It started on 2027-11-01 [SYN-99-order.md#Subscription Term]. The contract does not renew automatically, so no notice is needed to stop it; it ends on 2028-10-31 [SYN-99-terms.md#8. Term and Termination].",
+      "reply": "The total contract value for this contract is $58,500.00. The annual contract value is also $58,500.00.",
+      "dates": false,
+      "citations": false,
+      "deadline": null,
+      "passed": false
+    },
+    {
+      "question": "Question: When does the Vendor99 contract end?",
+      "label": "The current term of the Vendor99 contract ends on 2028-10-31 [SYN-99-order.md#Subscription Term]. It started on 2027-11-01 [SYN-99-order.md#Subscription Term]. The contract does not renew automatically, so no notice is needed to stop it; it ends on 2028-10-31 [SYN-99-terms.md#8. Term and Termination].",
+      "reply": "The Vendor99 contract ends on 2028-10-31.",
+      "dates": false,
+      "citations": false,
+      "deadline": null,
+      "passed": false
+    },
+    {
+      "question": "Question: How long is the Vendor01 contract term?",
+      "label": "The current term of the Vendor01 contract ends on 2026-12-31 [SYN-01-order.md#Subscription Term]. It started on 2026-01-01 [SYN-01-order.md#Subscription Term]. The contract renews automatically unless notice is given [SYN-01-terms.md#8. Term and Termination]. The notice period is 90 days [SYN-01-terms.md#8. Term and Termination], so the notice deadline is 2026-10-02 (computed: end date 2026-12-31 minus 90 days).",
+      "reply": "The total contract value for the Vendor01 software license is $24,000.00.",
+      "dates": false,
+      "citations": false,
+      "deadline": false,
+      "passed": false
+    },
+    {
+      "question": "Question: What's the cancellation period for the Vendor06 contract?",
+      "label": "The current term of the Vendor06 contract ends on 2028-08-31 [SYN-06-order.md#Subscription Term]. It started on 2026-09-01 [SYN-06-order.md#Subscription Term]. The contract does not renew automatically, so no notice is needed to stop it; it ends on 2028-08-31 [SYN-06-order.md#Terms].",
+      "reply": "The total contract value is 50000.0 yuan, which is the annual contract value of 25000.0 yuan. The cancellation period is 30 days.",
+      "dates": false,
+      "citations": false,
+      "deadline": null,
+      "passed": false
+    }
+  ]
+}

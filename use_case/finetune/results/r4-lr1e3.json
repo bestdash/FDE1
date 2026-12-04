@@ -1,0 +1,195 @@
+{
+  "summary": {
+    "name": "r4-lr1e3",
+    "adapter": "use_case/finetune/adapters/r4-lr1e3",
+    "rows": 20,
+    "passed": 17,
+    "dates_ok": 17,
+    "citations_ok": 20,
+    "deadline_ok": 6,
+    "deadline_rows": 9,
+    "seconds": 1239.4
+  },
+  "results": [
+    {
+      "question": "Question: What are the renewal terms of the Vendor91 contract?",
+      "label": "The current term of the Vendor91 contract ends on 2030-01-31 [SYN-91-renewal.md#Renewal Term]. It started on 2027-02-01 [SYN-91-renewal.md#Renewal Term]. The contract renews automatically unless notice is given [SYN-91-terms.md#8. Term and Termination]. The notice period is 30 days [SYN-91-terms.md#8. Term and Termination], so the notice deadline is 2030-01-01 (computed: end date 2030-01-31 minus 30 days).",
+      "reply": "The current term of the Vendor91 contract ends on 2030-01-31 [SYN-91-renewal.md#Renewal Term]. It started on 2027-02-01 [SYN-91-renewal.md#Renewal Term]. The contract renews automatically unless notice is given [SYN-91-terms.md#8. Term and Termination]. The notice period is 30 days [SYN-91-terms.md#8. Term and Termination], so the notice deadline is 2030-01-01 (computed: end date 2030-01-31 minus 30 days).",
+      "dates": true,
+      "citations": true,
+      "deadline": true,
+      "passed": true
+    },
+    {
+      "question": "Question: By when do we have to give notice to Vendor91?",
+      "label": "The current term of the Vendor91 contract ends on 2030-01-31 [SYN-91-renewal.md#Renewal Term]. It started on 2027-02-01 [SYN-91-renewal.md#Renewal Term]. The contract renews automatically unless notice is given [SYN-91-terms.md#8. Term and Termination]. The notice period is 30 days [SYN-91-terms.md#8. Term and Termination], so the notice deadline is 2030-01-01 (computed: end date 2030-01-31 minus 30 days).",
+      "reply": "The current term of the Vendor91 contract ends on 2030-01-31 [SYN-91-renewal.md#Renewal Term]. It started on 2027-02-01 [SYN-91-renewal.md#Renewal Term]. The contract renews automatically unless notice is given [SYN-91-terms.md#8. Term and Termination]. The notice period is 30 days [SYN-91-terms.md#8. Term and Termination], so the notice deadline is 2030-01-01 (computed: end date 2030-01-31 minus 30 days).",
+      "dates": true,
+      "citations": true,
+      "deadline": true,
+      "passed": true
+    },
+    {
+      "question": "Question: By when do we have to give notice to Vendor92?",
+      "label": "The current term of the Vendor92 contract ends on 2029-09-30 [SYN-92-order.md#Subscription Term]. It started on 2026-10-01 [SYN-92-order.md#Subscription Term]. The contract renews automatically unless notice is given [SYN-92-terms.md#8. Term and Termination]. The notice period is 30 days [SYN-92-terms.md#8. Term and Termination], so the notice deadline is 2029-08-31 (computed: end date 2029-09-30 minus 30 days).",
+      "reply": "The current term of the Vendor92 contract ends on 2029-09-30 [SYN-92-order.md#Subscription Term]. It started on 2026-10-01 [SYN-92-order.md#Subscription Term]. The contract renews automatically unless notice is given [SYN-92-terms.md#8. Term and Termination]. The notice period is 30 days [SYN-92-terms.md#8. Term and Termination], so the notice deadline is 2029-08-31 (computed: end date 2029-09-30 minus 30 days).",
+      "dates": true,
+      "citations": true,
+      "deadline": true,
+      "passed": true
+    },
+    {
+      "question": "Question: How long is the Vendor92 contract term?",
+      "label": "The current term of the Vendor92 contract ends on 2029-09-30 [SYN-92-order.md#Subscription Term]. It started on 2026-10-01 [SYN-92-order.md#Subscription Term]. The contract renews automatically unless notice is given [SYN-92-terms.md#8. Term and Termination]. The notice period is 30 days [SYN-92-terms.md#8. Term and Termination], so the notice deadline is 2029-08-31 (computed: end date 2029-09-30 minus 30 days).",
+      "reply": "The current term of the Vendor92 contract ends on 2029-09-30 [SYN-92-order.md#Subscription Term]. It started on 2026-10-01 [SYN-92-order.md#Subscription Term]. The contract renews automatically unless notice is given [SYN-92-terms.md#8. Term and Termination]. The notice period is 30 days [SYN-92-terms.md#8. Term and Termination], so the notice deadline is 2029-08-31 (computed: end date 2029-09-30 minus 30 days).",
+      "dates": true,
+      "citations": true,
+      "deadline": true,
+      "passed": true
+    },
+    {
+      "question": "Question: By when do we have to give notice to Vendor93?",
+      "label": "The current term of the Vendor93 contract ends on 2029-10-31 [SYN-93-renewal.md#Renewal Term]. It started on 2026-11-01 [SYN-93-renewal.md#Renewal Term]. The contract does not renew automatically, so no notice is needed to stop it; it ends on 2029-10-31 [SYN-93-terms.md#8. Term and Termination].",
+      "reply": "The current term of the Vendor93 contract ends on 2029-10-31 [SYN-93-renewal.md#Renewal Term]. It started on 2026-11-01 [SYN-93-renewal.md#Renewal Term]. The contract does not renew automatically, so no notice is needed to stop it; it ends on 2029-10-31 [SYN-93-terms.md#8. Term and Termination].",
+      "dates": true,
+      "citations": true,
+      "deadline": null,
+      "passed": true
+    },
+    {
+      "question": "Question: What are the renewal terms of the Vendor93 contract?",
+      "label": "The current term of the Vendor93 contract ends on 2029-10-31 [SYN-93-renewal.md#Renewal Term]. It started on 2026-11-01 [SYN-93-renewal.md#Renewal Term]. The contract does not renew automatically, so no notice is needed to stop it; it ends on 2029-10-31 [SYN-93-terms.md#8. Term and Termination].",
+      "reply": "The current term of the Vendor93 contract ends on 2029-10-31 [SYN-93-renewal.md#Renewal Term]. It started on 2026-11-01 [SYN-93-renewal.md#Renewal Term]. The contract does not renew automatically, so no notice is needed to stop it; it ends on 2029-10-31 [SYN-93-terms.md#8. Term and Termination].",
+      "dates": true,
+      "citations": true,
+      "deadline": null,
+      "passed": true
+    },
+    {
+      "question": "Question: How long is the Vendor94 contract term?",
+      "label": "The current term of the Vendor94 contract ends on 2026-11-30 [SYN-94-order.md#Subscription Term]. It started on 2025-12-01 [SYN-94-order.md#Subscription Term]. The contract does not renew automatically, so no notice is needed to stop it; it ends on 2026-11-30 [SYN-94-terms.md#8. Term and Termination].",
+      "reply": "The current term of the Vendor94 contract ends on 2026-11-30 [SYN-94-order.md#Subscription Term]. It started on 2025-12-01 [SYN-94-order.md#Subscription Term]. The contract does not renew automatically, so no notice is needed to stop it; it ends on 2026-11-30 [SYN-94-terms.md#8. Term and Termination].",
+      "dates": true,
+      "citations": true,
+      "deadline": null,
+      "passed": true
+    },
+    {
+      "question": "Question: What are the renewal terms of the Vendor94 contract?",
+      "label": "The current term of the Vendor94 contract ends on 2026-11-30 [SYN-94-order.md#Subscription Term]. It started on 2025-12-01 [SYN-94-order.md#Subscription Term]. The contract does not renew automatically, so no notice is needed to stop it; it ends on 2026-11-30 [SYN-94-terms.md#8. Term and Termination].",
+      "reply": "The current term of the Vendor94 contract ends on 2026-11-30 [SYN-94-order.md#Subscription Term]. It started on 2025-12-01 [SYN-94-order.md#Subscription Term]. The contract does not renew automatically, so no notice is needed to stop it; it ends on 2026-11-30 [SYN-94-terms.md#8. Term and Termination].",
+      "dates": true,
+      "citations": true,
+      "deadline": null,
+      "passed": true
+    },
+    {
+      "question": "Question: What is the notice deadline for the Vendor95 contract?",
+      "label": "The current term of the Vendor95 contract ends on 2026-08-31 [SYN-95-order.md#Subscription Term]. It started on 2025-09-01 [SYN-95-order.md#Subscription Term]. The contract does not renew automatically, so no notice is needed to stop it; it ends on 2026-08-31 [SYN-95-terms.md#8. Term and Termination].",
+      "reply": "The current term of the Vendor95 contract ends on 2026-08-31 [SYN-95-order.md#Subscription Term]. It started on 2025-09-01 [SYN-95-order.md#Subscription Term]. The contract does not renew automatically, so no notice is needed to stop it; it ends on 2026-08-31 [SYN-95-terms.md#8. Term and Termination].",
+      "dates": true,
+      "citations": true,
+      "deadline": null,
+      "passed": true
+    },
+    {
+      "question": "Question: By when do we have to give notice to Vendor95?",
+      "label": "The current term of the Vendor95 contract ends on 2026-08-31 [SYN-95-order.md#Subscription Term]. It started on 2025-09-01 [SYN-95-order.md#Subscription Term]. The contract does not renew automatically, so no notice is needed to stop it; it ends on 2026-08-31 [SYN-95-terms.md#8. Term and Termination].",
+      "reply": "The current term of the Vendor95 contract ends on 2026-08-31 [SYN-95-order.md#Subscription Term]. It started on 2025-09-01 [SYN-95-order.md#Subscription Term]. The contract does not renew automatically, so no notice is needed to stop it; it ends on 2026-08-31 [SYN-95-terms.md#8. Term and Termination].",
+      "dates": true,
+      "citations": true,
+      "deadline": null,
+      "passed": true
+    },
+    {
+      "question": "Question: When does the Vendor96 contract end?",
+      "label": "The current term of the Vendor96 contract ends on 2028-04-30 [SYN-96-order.md#Subscription Term]. It started on 2027-05-01 [SYN-96-order.md#Subscription Term]. The contract renews automatically unless notice is given [SYN-96-terms.md#8. Term and Termination]. The notice period is 30 days [SYN-96-terms.md#8. Term and Termination], so the notice deadline is 2028-03-31 (computed: end date 2028-04-30 minus 30 days).",
+      "reply": "The current term of the Vendor96 contract ends on 2028-04-30 [SYN-96-order.md#Subscription Term]. It started on 2027-05-01 [SYN-96-order.md#Subscription Term]. The contract renews automatically unless notice is given [SYN-96-terms.md#8. Term and Termination]. The notice period is 30 days [SYN-96-terms.md#8. Term and Termination], so the notice deadline is 2028-03-31 (computed: end date 2028-04-30 minus 30 days).",
+      "dates": true,
+      "citations": true,
+      "deadline": true,
+      "passed": true
+    },
+    {
+      "question": "Question: What are the renewal terms of the Vendor96 contract?",
+      "label": "The current term of the Vendor96 contract ends on 2028-04-30 [SYN-96-order.md#Subscription Term]. It started on 2027-05-01 [SYN-96-order.md#Subscription Term]. The contract renews automatically unless notice is given [SYN-96-terms.md#8. Term and Termination]. The notice period is 30 days [SYN-96-terms.md#8. Term and Termination], so the notice deadline is 2028-03-31 (computed: end date 2028-04-30 minus 30 days).",
+      "reply": "The current term of the Vendor96 contract ends on 2028-04-30 [SYN-96-order.md#Subscription Term]. It started on 2027-05-01 [SYN-96-order.md#Subscription Term]. The contract renews automatically unless notice is given [SYN-96-terms.md#8. Term and Termination]. The notice period is 30 days [SYN-96-terms.md#8. Term and Termination], so the notice deadline is 2028-03-31 (computed: end date 2028-04-30 minus 30 days).",
+      "dates": true,
+      "citations": true,
+      "deadline": true,
+      "passed": true
+    },
+    {
+      "question": "Question: How long is the Vendor97 contract term?",
+      "label": "The current term of the Vendor97 contract ends on 2030-02-28 [SYN-97-order.md#Subscription Term]. It started on 2027-03-01 [SYN-97-order.md#Subscription Term]. The contract renews automatically unless notice is given [SYN-97-terms.md#8. Term and Termination]. The notice period is 60 days [SYN-97-terms.md#8. Term and Termination], so the notice deadline is 2029-12-30 (computed: end date 2030-02-28 minus 60 days).",
+      "reply": "The current term of the Vendor97 contract ends on 2030-02-28 [SYN-97-order.md#Subscription Term]. It started on 2027-03-01 [SYN-97-order.md#Subscription Term]. The contract renews automatically unless notice is given [SYN-97-terms.md#8. Term and Termination]. The notice period is 60 days [SYN-97-terms.md#8. Term and Termination], so the notice deadline is 2029-12-31 (computed: end date 2030-02-28 minus 60 days).",
+      "dates": false,
+      "citations": true,
+      "deadline": false,
+      "passed": false
+    },
+    {
+      "question": "Question: What's the cancellation period for the Vendor97 contract?",
+      "label": "The current term of the Vendor97 contract ends on 2030-02-28 [SYN-97-order.md#Subscription Term]. It started on 2027-03-01 [SYN-97-order.md#Subscription Term]. The contract renews automatically unless notice is given [SYN-97-terms.md#8. Term and Termination]. The notice period is 60 days [SYN-97-terms.md#8. Term and Termination], so the notice deadline is 2029-12-30 (computed: end date 2030-02-28 minus 60 days).",
+      "reply": "The current term of the Vendor97 contract ends on 2030-02-28 [SYN-97-order.md#Subscription Term]. It started on 2027-03-01 [SYN-97-order.md#Subscription Term]. The contract renews automatically unless notice is given [SYN-97-terms.md#8. Term and Termination]. The notice period is 60 days [SYN-97-terms.md#8. Term and Termination], so the notice deadline is 2030-01-31 (computed: end date 2030-02-28 minus 60 days).",
+      "dates": false,
+      "citations": true,
+      "deadline": false,
+      "passed": false
+    },
+    {
+      "question": "Question: What's the cancellation period for the Vendor98 contract?",
+      "label": "The current term of the Vendor98 contract ends on 2028-06-30 [SYN-98-order.md#Subscription Term]. It started on 2025-07-01 [SYN-98-order.md#Subscription Term]. The contract does not renew automatically, so no notice is needed to stop it; it ends on 2028-06-30 [SYN-98-terms.md#8. Term and Termination].",
+      "reply": "The current term of the Vendor98 contract ends on 2028-06-30 [SYN-98-order.md#Subscription Term]. It started on 2025-07-01 [SYN-98-order.md#Subscription Term]. The contract does not renew automatically, so no notice is needed to stop it; it ends on 2028-06-30 [SYN-98-terms.md#8. Term and Termination].",
+      "dates": true,
+      "citations": true,
+      "deadline": null,
+      "passed": true
+    },
+    {
+      "question": "Question: When does the Vendor98 contract end?",
+      "label": "The current term of the Vendor98 contract ends on 2028-06-30 [SYN-98-order.md#Subscription Term]. It started on 2025-07-01 [SYN-98-order.md#Subscription Term]. The contract does not renew automatically, so no notice is needed to stop it; it ends on 2028-06-30 [SYN-98-terms.md#8. Term and Termination].",
+      "reply": "The current term of the Vendor98 contract ends on 2028-06-30 [SYN-98-order.md#Subscription Term]. It started on 2025-07-01 [SYN-98-order.md#Subscription Term]. The contract does not renew automatically, so no notice is needed to stop it; it ends on 2028-06-30 [SYN-98-terms.md#8. Term and Termination].",
+      "dates": true,
+      "citations": true,
+      "deadline": null,
+      "passed": true
+    },
+    {
+      "question": "Question: By when do we have to give notice to Vendor99?",
+      "label": "The current term of the Vendor99 contract ends on 2028-10-31 [SYN-99-order.md#Subscription Term]. It started on 2027-11-01 [SYN-99-order.md#Subscription Term]. The contract does not renew automatically, so no notice is needed to stop it; it ends on 2028-10-31 [SYN-99-terms.md#8. Term and Termination].",
+      "reply": "The current term of the Vendor99 contract ends on 2028-10-31 [SYN-99-order.md#Subscription Term]. It started on 2027-11-01 [SYN-99-order.md#Subscription Term]. The contract does not renew automatically, so no notice is needed to stop it; it ends on 2028-10-31 [SYN-99-terms.md#8. Term and Termination].",
+      "dates": true,
+      "citations": true,
+      "deadline": null,
+      "passed": true
+    },
+    {
+      "question": "Question: When does the Vendor99 contract end?",
+      "label": "The current term of the Vendor99 contract ends on 2028-10-31 [SYN-99-order.md#Subscription Term]. It started on 2027-11-01 [SYN-99-order.md#Subscription Term]. The contract does not renew automatically, so no notice is needed to stop it; it ends on 2028-10-31 [SYN-99-terms.md#8. Term and Termination].",
+      "reply": "The current term of the Vendor99 contract ends on 2028-10-31 [SYN-99-order.md#Subscription Term]. It started on 2027-11-01 [SYN-99-order.md#Subscription Term]. The contract does not renew automatically, so no notice is needed to stop it; it ends on 2028-10-31 [SYN-99-terms.md#8. Term and Termination].",
+      "dates": true,
+      "citations": true,
+      "deadline": null,
+      "passed": true
+    },
+    {
+      "question": "Question: How long is the Vendor01 contract term?",
+      "label": "The current term of the Vendor01 contract ends on 2026-12-31 [SYN-01-order.md#Subscription Term]. It started on 2026-01-01 [SYN-01-order.md#Subscription Term]. The contract renews automatically unless notice is given [SYN-01-terms.md#8. Term and Termination]. The notice period is 90 days [SYN-01-terms.md#8. Term and Termination], so the notice deadline is 2026-10-02 (computed: end date 2026-12-31 minus 90 days).",
+      "reply": "The current term of the Vendor01 contract ends on 2026-12-31 [SYN-01-order.md#Subscription Term]. It started on 2026-01-01 [SYN-01-order.md#Subscription Term]. The contract renews automatically unless notice is given [SYN-01-terms.md#8. Term and Termination]. The notice period is 90 days [SYN-01-terms.md#8. Term and Termination], so the notice deadline is 2026-11-30 (computed: end date 2026-12-31 minus 90 days).",
+      "dates": false,
+      "citations": true,
+      "deadline": false,
+      "passed": false
+    },
+    {
+      "question": "Question: What's the cancellation period for the Vendor06 contract?",
+      "label": "The current term of the Vendor06 contract ends on 2028-08-31 [SYN-06-order.md#Subscription Term]. It started on 2026-09-01 [SYN-06-order.md#Subscription Term]. The contract does not renew automatically, so no notice is needed to stop it; it ends on 2028-08-31 [SYN-06-order.md#Terms].",
+      "reply": "The current term of the Vendor06 contract ends on 2028-08-31 [SYN-06-order.md#Subscription Term]. It started on 2026-09-01 [SYN-06-order.md#Subscription Term]. The contract does not renew automatically, so no notice is needed to stop it; it ends on 2028-08-31 [SYN-06-order.md#Terms].",
+      "dates": true,
+      "citations": true,
+      "deadline": null,
+      "passed": true
+    }
+  ]
+}
