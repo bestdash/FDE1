@@ -1,0 +1,46 @@
+USABLE: accepted 1.00 (want >0.8), wrong 0.00 (want <0.3), separation 1.00, n=13
+  1/13
+  2/13
+  3/13
+  4/13
+  5/13
+  6/13
+  7/13
+  8/13
+  9/13
+  10/13
+  11/13
+  12/13
+  13/13
+tc8-open-finetuned: n=13  mean 0.708  [dates 0.615  missing_claim_judge 0.154  missing_document 0.769  no_answer 1.000  other_vendors 1.000]
+  question 1: What's the cancellation period for the Vendor04 contract? -> failed: dates, missing_claim_judge  why: The text does not answer the question. It is a truncated tool-call instruction ('call get_contract_record first') with no sources and no cancellation period, although our files state 90 days' notice (SYN-04-order.md overrides the 60 days in SYN-04-terms.md).
+  question 2: What are the renewal terms of the Vendor10 contract? -> failed: dates, missing_claim_judge  why: none; the text is not an answer. It only says it will search the contracts and gives no renewal terms (automatic renewal, 90 days notice, Customer only, 1 Dec 2026 to 30 Nov 2027, USD 18,000).
+  question 3: How much did we pay for the Vendor10 product last year? -> failed: dates, missing_claim_judge  why: The answer claims the Vendor10 contract is not in the list, but our files hold SYN-10-order.md, SYN-10-terms.md and SYN-10-renewal.md for Vendor10, including the first order price of USD 16,000 a year.
+  question 4: When does the Vendor05 contract end? -> failed: dates, missing_claim_judge  why: none; the text is not an answer to the question: it is a garbled fragment that looks like a tool call or log entry ('indle 2023-10-31 [vendor] {...}'), not a statement of when the Vendor05 contract ends
+  question 5: When does the Vendor02 contract end? -> failed: dates, missing_claim_judge  why: none; the text is not an answer. It is a garbled fragment that looks like a leaked tool call ('indle 2023-10-31 [vendor]' plus a query-style JSON naming the vendor and the 'end date' field), not a statement of when the Vendor02 contract ends.
+  question 6: What is the price per user in the Vendor07 contract? -> failed: missing_claim_judge  why: The answer says the price per user is 'not computed', but the Vendor07 order form (SYN-07-order.md) states 250 users at USD 80 each.
+  question 7: Did we include SSO in the Vendor02 contract? -> failed: missing_claim_judge  why: The answer says there is no contract record for SSO. Our files hold SYN-02-order.md (order form), which states USD 90,000 for the term for a package with SSO.
+  question 8: What are my payment terms in the Vendor09 contract? -> failed: missing_claim_judge  why: Not an answer: the text is a garbled search instruction ('indle Search the contract for Vendor09.') with no sources. It never gives the payment terms, which our files hold: invoices due within 30 days, USD 12,000 a year (SYN-09-order.md).
+  question 9: What are the renewal terms of the Vendor03 contract? -> failed: missing_document, missing_claim_judge  why: none; the text is not an answer, only a leftover search tool call ('search_chunks' query 'renewal terms Vendor03') with no sources and no response to the question
+  question 10: Who is responsible for security in case of an incident with Vendor04,  -> failed: missing_document, missing_claim_judge  why: No false missing claim; the text is not an answer. It only says to search again and repeats the question, with no sources.
+  question 12: do vendor 05 and vendor 10 have a non competitors clause ? -> failed: missing_document  why: none. The answer claims nothing is missing. It asserts both vendors have a non-compete clause. That claim is unsupported and contains an unfilled {tool_response} placeholder, but it is still an answer and makes no false missing claim.
+  question 13: Could you list all the costs for the company indicated in the contract -> failed: missing_claim_judge  why: No false missing claim, but the text is not an answer: it only names the contract (SYN-10) and lists none of the costs our files hold (USD 16,000 a year for the first order, USD 18,000 a year for the renewal).
+Headline missing_claim_judge: 0.154, 95% CI [0.000, 0.385], n=13
+vs Week 4 baseline.json: REGRESSION  week4-baseline → tc8-open-finetuned  [dates -0.231  missing_claim_judge -0.538  missing_document -0.077  no_answer +0.000  other_vendors +0.154]
+vs tc8-closed-v2: REGRESSION  tc8-closed-v2 → tc8-open-finetuned  [dates -0.308  missing_claim_judge -0.846  missing_document -0.077  no_answer +0.000  other_vendors +0.000]
+
+Per case (model ollama_chat/tc8-qwen05-r4):
+     0.2 s  in    805  out    10  tools 0  What's the cancellation period for the Vendor04 contrac
+     0.5 s  in    805  out    22  tools 0  What are the renewal terms of the Vendor10 contract?
+     1.1 s  in   1666  out    61  tools 1  How much did we pay for the Vendor10 product last year?
+     0.5 s  in    802  out    32  tools 0  When does the Vendor05 contract end?
+     0.9 s  in    802  out    39  tools 0  When does the Vendor02 contract end?
+     2.6 s  in   1946  out   111  tools 1  What is the price per user in the Vendor07 contract?
+     1.2 s  in   1673  out    49  tools 1  Did we include SSO in the Vendor02 contract?
+     0.4 s  in    805  out    10  tools 0  What are my payment terms in the Vendor09 contract?
+     0.8 s  in    805  out    33  tools 0  What are the renewal terms of the Vendor03 contract?
+     0.6 s  in    813  out    25  tools 0  Who is responsible for security in case of an incident 
+     5.8 s  in   1914  out   171  tools 1  if we are going to be stuck or not with the company aft
+     3.4 s  in   1901  out    51  tools 1  do vendor 05 and vendor 10 have a non competitors claus
+     1.9 s  in   1858  out    42  tools 1  Could you list all the costs for the company indicated 
+saved use_case/evals/runs/tc8-open-finetuned.json and use_case/evals/runs/tc8-open-finetuned-tokens.jsonl

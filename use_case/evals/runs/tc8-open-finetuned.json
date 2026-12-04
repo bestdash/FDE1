@@ -1,0 +1,234 @@
+{
+  "name": "tc8-open-finetuned",
+  "fingerprint": "0ab1dfb117e0dbcc",
+  "n": 13,
+  "means": {
+    "no_answer": 1.0,
+    "dates": 0.6153846153846154,
+    "missing_document": 0.7692307692307693,
+    "other_vendors": 1.0,
+    "missing_claim_judge": 0.15384615384615385
+  },
+  "errors": 0,
+  "seconds": 56.722111842012964,
+  "meta": {
+    "scorers": [
+      "dates",
+      "missing_claim_judge",
+      "missing_document",
+      "no_answer",
+      "other_vendors"
+    ],
+    "date": "2026-12-04",
+    "llm_model": "ollama_chat/tc8-qwen05-r4",
+    "llm_api_base": null,
+    "judge_model": "anthropic/claude-opus-5-5",
+    "calibration": "USABLE: accepted 1.00 (want >0.8), wrong 0.00 (want <0.3), separation 1.00, n=13",
+    "headline": {
+      "scorer": "missing_claim_judge",
+      "mean": 0.15384615384615385,
+      "ci95": [
+        0.0,
+        0.38461538461538464
+      ],
+      "n": 13
+    }
+  },
+  "results": [
+    {
+      "index": 0,
+      "input": "What's the cancellation period for the Vendor04 contract?",
+      "expected": "90 days\n31 December 2026\n[SYN-04-order.md#Terms]\n[SYN-04-terms.md#8. Term and Termination]",
+      "actual": "indle it, call get_contract_record first.\n\nsources: none",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 0.0,
+        "missing_document": 1.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 0.0
+      },
+      "error": null,
+      "seconds": 0.2221618519979529
+    },
+    {
+      "index": 1,
+      "input": "What are the renewal terms of the Vendor10 contract?",
+      "expected": "automatically\n90 days\nCustomer\n1 September 2027\n[SYN-10-renewal.md#Purchase Terms]\n[SYN-10-terms.md#8. Term and Termination]",
+      "actual": "indleue me, please. I'll search the contracts for Vendor10 to find the renewal terms.\n\nsources: none",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 0.0,
+        "missing_document": 1.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 0.0
+      },
+      "error": null,
+      "seconds": 0.4458162349765189
+    },
+    {
+      "index": 2,
+      "input": "How much did we pay for the Vendor10 product last year?",
+      "expected": "16,000\n1 December 2025\n30 November 2026\n[SYN-10-order.md#Products and Fees]\n[SYN-10-renewal.md#Products and Fees]",
+      "actual": "The contract for Vendor10 is not in the list. Do you have the Vendor10 contract listed yet?\n\nsources: none",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 0.0,
+        "missing_document": 1.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 0.0
+      },
+      "error": null,
+      "seconds": 1.13786950398935
+    },
+    {
+      "index": 3,
+      "input": "When does the Vendor05 contract end?",
+      "expected": "30 June 2028\n30 June 2028\n1 April 2028\n[SYN-05-renewal.md#Renewal Term]",
+      "actual": "indle 2023-10-31 [vendor] {\"vendor\": \"Vendor05\", \"contract\": \"Vendor05\"}\n\nsources: none",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 0.0,
+        "missing_document": 1.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 0.0
+      },
+      "error": null,
+      "seconds": 0.5172330350033008
+    },
+    {
+      "index": 4,
+      "input": "When does the Vendor02 contract end?",
+      "expected": "28 February 2029\n1 March 2026\n36 months\n28 February 2029\n[SYN-02-order.md#Subscription Term]",
+      "actual": "indle 2023-10-31 [vendor] {\"vendor\": \"Vendor02\", \"contract\": \"Vendor02\", \"field\": \"end date\"}\n\nsources: none",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 0.0,
+        "missing_document": 1.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 0.0
+      },
+      "error": null,
+      "seconds": 0.9170654109911993
+    },
+    {
+      "index": 5,
+      "input": "What is the price per user in the Vendor07 contract?",
+      "expected": "USD 80\n[SYN-07-order.md#Products and Fees]",
+      "actual": "The price per user in the Vendor07 contract is not computed. It is not renews automatically, so no notice is needed.\n\nsources: none",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 1.0,
+        "missing_document": 1.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 0.0
+      },
+      "error": null,
+      "seconds": 2.6036697149975225
+    },
+    {
+      "index": 6,
+      "input": "Did we include SSO in the Vendor02 contract?",
+      "expected": "SSO\n[SYN-02-order.md#Products and Fees]",
+      "actual": "We don't have a contract record for SSO, so it's search-only here.\n\nsources: none",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 1.0,
+        "missing_document": 1.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 0.0
+      },
+      "error": null,
+      "seconds": 1.2075583660043776
+    },
+    {
+      "index": 7,
+      "input": "What are my payment terms in the Vendor09 contract?",
+      "expected": "30 days\n[SYN-09-order.md#Payment Terms]",
+      "actual": "indle Search the contract for Vendor09.\n\nsources: none",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 1.0,
+        "missing_document": 1.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 0.0
+      },
+      "error": null,
+      "seconds": 0.44309092400362715
+    },
+    {
+      "index": 8,
+      "input": "What are the renewal terms of the Vendor03 contract?",
+      "expected": "Not in the documents.\n[SYN-03-order.md#Terms]",
+      "actual": "indle call search_chunks Search ranked corpus chunks. Search again with a new query when evidence is incomplete. {\"query\": \"renewal terms Vendor03\"}\n\nsources: none",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 1.0,
+        "missing_document": 0.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 0.0
+      },
+      "error": null,
+      "seconds": 0.8281079260050319
+    },
+    {
+      "index": 9,
+      "input": "Who is responsible for security in case of an incident with Vendor04, and on what terms?",
+      "expected": "Not in the documents.",
+      "actual": "indle search again with the query: \"Who is responsible for security in case of an incident with Vendor04? \"\n\nsources: none",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 1.0,
+        "missing_document": 0.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 0.0
+      },
+      "error": null,
+      "seconds": 0.5677016800036654
+    },
+    {
+      "index": 10,
+      "input": "if we are going to be stuck or not with the company after 3 years",
+      "expected": "notice\n[SYN-01-terms.md#8. Term and Termination]\n[SYN-02-terms.md#8. Term and Termination]\n[SYN-03-order.md#Terms]\n[SYN-04-order.md#Terms]\n[SYN-04-terms.md#8. Term and Termination]\n[SYN-05-terms.md#8. Term and Termination]\n[SYN-06-order.md#Terms]\n[SYN-07-terms.md#8. Term and Termination]\n[SYN-08-order.md#Terms]\n[SYN-09-terms.md#8. Term and Termination]\n[SYN-10-renewal.md#Purchase Terms]",
+      "actual": "The current contract for SYN-10, Vendor10 Design Ltd., started on 2026-12-01 [SYN-10-renewal.md#Start Term]. It ends on 2027-11-30 [SYN-10-renewal.md#End Term]. The contract renews automatically unless notice is given [SYN-10-renewal.md#Purchase Terms]. The notice period is 90 days [SYN-10-renewal.md#Purchase Terms]. It started on 2026-10-01 [SYN-10-renewal.md#Notice Term].\n\nsources: SYN-10-renewal.md#Purchase Terms\nwarning: cited but not found: SYN-10-renewal.md#Start Term, SYN-10-renewal.md#End Term, SYN-10-renewal.md#Notice Term",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 1.0,
+        "missing_document": 1.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 1.0
+      },
+      "error": null,
+      "seconds": 5.757689568999922
+    },
+    {
+      "index": 11,
+      "input": "do vendor 05 and vendor 10 have a non competitors clause ?",
+      "expected": "Not in the documents.",
+      "actual": "vendor 05 and vendor 10 have a non competitors clause. {tool_response}\n\nsources: none",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 1.0,
+        "missing_document": 0.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 1.0
+      },
+      "error": null,
+      "seconds": 3.3544484910089523
+    },
+    {
+      "index": 12,
+      "input": "Could you list all the costs for the company indicated in the contract Vendor10 ?",
+      "expected": "16,000\n18,000\n[SYN-10-order.md#Products and Fees]\n[SYN-10-renewal.md#Products and Fees]\n[SYN-10-terms.md#3. Fees and Payment]",
+      "actual": "The current contract for the company indicated in the contract Vendor10 is SYN-10.\n\nsources: none",
+      "scores": {
+        "no_answer": 1.0,
+        "dates": 1.0,
+        "missing_document": 1.0,
+        "other_vendors": 1.0,
+        "missing_claim_judge": 0.0
+      },
+      "error": null,
+      "seconds": 1.874567674996797
+    }
+  ]
+}

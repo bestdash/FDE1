@@ -12,6 +12,7 @@ A row passes when dates and citations are both right.
 Run from the repo root (~/workspace/FDE1):
     uv run python use_case/finetune/eval_heldout.py base                       # no adapter
     uv run python use_case/finetune/eval_heldout.py r8 --adapter use_case/finetune/adapters/r8
+    uv run python use_case/finetune/eval_heldout.py r4-gguf --ollama tc8-qwen05-r4   # the served GGUF file
 
 Writes, and refuses to overwrite: use_case/finetune/results/<name>.json
 (every reply and its checks). Reads heldout.jsonl, the base model and the adapter.
@@ -48,6 +49,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("name", help="result name, also the file name in results/ (e.g. base, r8)")
     parser.add_argument("--adapter", help="adapter folder from train.py; leave out to score the base model")
+    parser.add_argument("--ollama", help="score a model served by Ollama instead (e.g. tc8-qwen05-r4): the file you ship")
     parser.add_argument("--limit", type=int, help="only the first N rows, for a quick test")
     parser.add_argument("--out", help="result file (default: results/<name>.json next to this file)")
     args = parser.parse_args()
@@ -56,22 +58,35 @@ def main():
     if out.exists():
         raise SystemExit(f"{out} already exists: pick a new name, earlier results are evidence.")
 
-    base_dir = snapshot_download(BASE, revision=REVISION)
-    tokenizer = AutoTokenizer.from_pretrained(base_dir)
-    model = AutoModelForCausalLM.from_pretrained(base_dir, dtype=torch.float32)
-    if args.adapter:
-        from peft import PeftModel
-        model = PeftModel.from_pretrained(model, args.adapter)       # base + adapter, not merged
-    model.eval()
+    if args.ollama:                                                  # the served file: GGUF in Ollama
+        import urllib.request
+
+        def generate(user):
+            body = {"model": args.ollama, "messages": [user], "stream": False,
+                    "options": {"temperature": 0, "num_predict": 220}}         # greedy, same length limit
+            request = urllib.request.Request("http://localhost:11434/api/chat", json.dumps(body).encode(),
+                                             {"Content-Type": "application/json"})
+            return json.load(urllib.request.urlopen(request, timeout=600))["message"]["content"].strip()
+    else:                                                            # base, or base + adapter, in Python
+        base_dir = snapshot_download(BASE, revision=REVISION)
+        tokenizer = AutoTokenizer.from_pretrained(base_dir)
+        model = AutoModelForCausalLM.from_pretrained(base_dir, dtype=torch.float32)
+        if args.adapter:
+            from peft import PeftModel
+            model = PeftModel.from_pretrained(model, args.adapter)   # base + adapter, not merged
+        model.eval()
+
+        def generate(user):
+            inputs = tokenizer.apply_chat_template([user], add_generation_prompt=True, return_tensors="pt", return_dict=True)
+            with torch.no_grad():
+                output = model.generate(**inputs, max_new_tokens=220, do_sample=False)
+            return tokenizer.decode(output[0, inputs["input_ids"].shape[1]:], skip_special_tokens=True).strip()
 
     rows = [json.loads(line)["messages"] for line in (HERE / "heldout.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
     rows = rows[: args.limit] if args.limit else rows
     results, started = [], time.perf_counter()
     for number, (user, assistant) in enumerate(rows, 1):
-        inputs = tokenizer.apply_chat_template([user], add_generation_prompt=True, return_tensors="pt", return_dict=True)
-        with torch.no_grad():
-            output = model.generate(**inputs, max_new_tokens=220, do_sample=False)
-        reply = tokenizer.decode(output[0, inputs["input_ids"].shape[1]:], skip_special_tokens=True).strip()
+        reply = generate(user)
         checks = check(assistant["content"], reply)
         results.append({"question": user["content"].splitlines()[0], "label": assistant["content"], "reply": reply, **checks})
         mark = lambda v: "-" if v is None else ("ok" if v else "NO")
