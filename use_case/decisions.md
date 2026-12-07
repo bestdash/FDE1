@@ -262,3 +262,27 @@ Served as one file: the rank 4 adapter merged into the base (`use_case/finetune/
 - Not checked: whether the same default repeat penalty also lowered the prompted `qwen2.5:3b` runs (v1 and v2 used it).
 
 Injection regression: the Week 6 injection regression was not re-run for the fine-tuned model: the marker copies of the contracts (the canary lines that show a leak) were in /tmp and are gone, so a re-run could not detect a leak. The earlier result does not carry over either, for two reasons raised in the instructor feedback on my TC6 submission. First, the vendor filter scores 1.000 only when code passes the vendor; in the app the model chooses it, and this model made no tool call on 7 of 13 questions. Second, a model that barely answers cannot follow an attacker, so few leaks would show weakness, not safety. What would make it real, as that feedback recommended: the server sets the vendor scope from the login, not the model, and the attacks are replayed on a model strong enough to follow them.
+
+## Week 8: the final numbers and the decision (Dec 7)
+
+All three columns run today's app with the v2 prompt, the same 13 cases, the same 5 scorers and the same judge (Claude Opus 5.5, calibration USABLE in every run, case fingerprint `0ab1dfb117e0dbcc`). This table replaces the first Week 8 table above, whose fine-tuned column said "pending".
+
+| | Closed baseline | Open, prompted | Open, fine-tuned |
+| --- | --- | --- | --- |
+| Model | Claude Sonnet 5.5 | `qwen2.5:3b` (3.1B, 4-bit) | Qwen2.5-0.5B-Instruct + LoRA rank 4 (8-bit GGUF) |
+| Eval score: headline, false "missing" claims judge (0 to 1, higher is better) | 1.000 | 0.769 | 0.154 |
+| Cost per 1k requests | about 20 USD in API fees | 0 USD in API fees; about 5.3 h of one laptop CPU | 0 USD in API fees; about 0.4 h of one laptop CPU |
+| p95 latency (nearest rank: with 13 cases, the slowest) | 10.0 s | 50.9 s | 5.8 s (fast because it writes almost nothing) |
+| Where it runs | Anthropic API, in the cloud | own laptop CPU, Ollama | own laptop CPU, Ollama, one 531 MB file |
+
+Sources: `use_case/evals/runs/tc8-closed-v2.*`, `tc8-open-prompted-v2.*`, `tc8-open-finetuned.*`. `harness.compare()` against Week 4 `baseline.json`: PASS for closed v2, REGRESSION for both open columns (the lines are in the `.txt` files).
+
+Two checks on these numbers:
+
+- Missing document scorer, closed v2 (0.846): a known false positive, reported and not fixed. The SSO and costs answers are right; the scorer fails any line with "I found no" next to "agreement". Changing the scorer would mean re-scoring every column, and the headline judge is unaffected.
+- Ollama's default repeat penalty (1.1): it cut the fine-tune from 17 to 13 of 20 held-out rows, so open v2 was re-run with `repeat_penalty 1.0` (`runs/tc8-open-prompted-v2-rp1.*`). All 13 answers came out word for word the same, so the prompted column stands. Its seconds were higher in that run (slowest 246 s) because the laptop was busy, so the latency in the table is from the first v2 run.
+
+| Decision | Chosen | Rejected | Why | Would switch if |
+| --- | --- | --- | --- | --- |
+| Production model | The closed model (Claude Sonnet 5.5) stays | The prompted open model; the fine-tuned open model | The saving does not justify the gap today. The open model saves about 20 USD per 1,000 requests, but a lost or wrong notice deadline can renew a contract for another full term, which costs far more than that. The fine-tune got 6 of 9 deadlines right, and even the frontier model was a day off once, so the deadline should be computed by code whichever model runs. Until an open model is precise enough on this, the sponsor's choice of a frontier model is the right call | An open model reaches the closed headline on the same harness, or data location rules require running on our own hardware |
+| What would close the gap | (1) A notice deadline computed by code in the contract record, so a model copies it instead of calculating it. (2) Training on whole agent conversations (question, tool calls, tool results, answer) on a GPU, so the small model learns when to search. (3) Later: routing simple date questions to the small model and the rest to the frontier model | Bigger rank or more epochs for the arithmetic | (1) Neither a prompt rule (Claude) nor a fine-tune (Qwen 0.5B) made date arithmetic reliable. (2) As the agent the fine-tune made no tool call on 7 of 13 questions: it never saw a tool in training. (3) The fine-tune passes 17 of 20 as a single step, so a narrow route could use it; not for now, the sponsor wants the frontier model | |

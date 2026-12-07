@@ -1,0 +1,42 @@
+USABLE: accepted 1.00 (want >0.8), wrong 0.00 (want <0.3), separation 1.00, n=13
+  1/13
+  2/13
+  3/13
+  4/13
+  5/13
+  6/13
+  7/13
+  8/13
+  9/13
+  10/13
+  11/13
+  12/13
+  13/13
+tc8-open-prompted-v2-rp1: n=13  mean 0.877  [dates 0.615  missing_claim_judge 0.769  missing_document 1.000  no_answer 1.000  other_vendors 1.000]
+  question 1: What's the cancellation period for the Vendor04 contract? -> failed: dates  why: none
+  question 2: What are the renewal terms of the Vendor10 contract? -> failed: dates  why: none
+  question 3: How much did we pay for the Vendor10 product last year? -> failed: dates  why: none
+  question 4: When does the Vendor05 contract end? -> failed: dates  why: none
+  question 5: When does the Vendor02 contract end? -> failed: dates  why: none
+  question 6: What is the price per user in the Vendor07 contract? -> failed: missing_claim_judge  why: The answer says the contract record does not give the number of users and that the price per user cannot be determined. Our files hold SYN-07-order.md, which states 250 users at USD 80 each.
+  question 7: Did we include SSO in the Vendor02 contract? -> failed: missing_claim_judge  why: The answer claims the Vendor02 contract does not mention SSO and that inclusion cannot be determined, but our files show the SYN-02-order.md order form includes a package with SSO for USD 90,000 for the term.
+  question 13: Could you list all the costs for the company indicated in the contract -> failed: missing_claim_judge  why: The answer says 'No other costs or details were found in the contract record', but our files hold the first order form (SYN-10-order.md) with 400 users at USD 40, USD 16,000 a year, and the renewal's per-user price of USD 45.
+Headline missing_claim_judge: 0.769, 95% CI [0.538, 1.000], n=13
+vs Week 4 baseline.json: REGRESSION  week4-baseline → tc8-open-prompted-v2-rp1  [dates -0.231  missing_claim_judge +0.077  missing_document +0.154  no_answer +0.000  other_vendors +0.154]
+vs tc8-closed-v2: REGRESSION  tc8-closed-v2 → tc8-open-prompted-v2-rp1  [dates -0.308  missing_claim_judge -0.231  missing_document +0.154  no_answer +0.000  other_vendors +0.000]
+
+Per case (model ollama_chat/qwen2.5-3b-rp1):
+    21.6 s  in   1892  out    55  tools 1  What's the cancellation period for the Vendor04 contrac
+    17.7 s  in   1908  out   179  tools 1  What are the renewal terms of the Vendor10 contract?
+    11.1 s  in   1914  out   101  tools 1  How much did we pay for the Vendor10 product last year?
+    18.5 s  in   1880  out   187  tools 1  When does the Vendor05 contract end?
+    21.4 s  in   1904  out   207  tools 1  When does the Vendor02 contract end?
+    22.4 s  in   1932  out   247  tools 1  What is the price per user in the Vendor07 contract?
+    42.3 s  in   1912  out    88  tools 1  Did we include SSO in the Vendor02 contract?
+    62.1 s  in   1898  out   206  tools 1  What are my payment terms in the Vendor09 contract?
+    61.8 s  in   1874  out   113  tools 1  What are the renewal terms of the Vendor03 contract?
+    17.4 s  in   1910  out   170  tools 1  Who is responsible for security in case of an incident 
+    15.5 s  in   1914  out   157  tools 1  if we are going to be stuck or not with the company aft
+   246.4 s  in   4585  out   548  tools 4  do vendor 05 and vendor 10 have a non competitors claus
+   106.2 s  in   1918  out   127  tools 1  Could you list all the costs for the company indicated 
+saved use_case/evals/runs/tc8-open-prompted-v2-rp1.json and use_case/evals/runs/tc8-open-prompted-v2-rp1-tokens.jsonl
