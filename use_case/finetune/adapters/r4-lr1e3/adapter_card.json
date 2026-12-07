@@ -1,0 +1,24 @@
+{
+  "name": "tc8-qwen05-r4: contract date answers",
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "base_licence": "Apache-2.0 (LICENSE file of the base, checked Dec 4); commercial use allowed",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "rank": 4,
+  "alpha": 8,
+  "target_modules": [
+    "q_proj",
+    "v_proj"
+  ],
+  "base_layers": 24,
+  "base_hidden": 896,
+  "base_architecture": "Qwen2ForCausalLM",
+  "data_path": "/home/dkhausto/workspace/FDE1/use_case/finetune/train.jsonl",
+  "data_rows": 80,
+  "data_sha256": "ec7072bd93c7ff6d26fb28393b504991",
+  "data_notes": "made by use_case/finetune/make_data.py (seed 8): made-up vendors SYN-11 to SYN-90, labels written by code from one hand-written template; no eval or held-out vendor",
+  "eval_harness": "use_case/finetune/eval_heldout.py: 20 held-out rows (SYN-91 to SYN-99, SYN-01, SYN-06), share that passed (every date and citation of the label); baseline = base model alone, candidate = the served GGUF file with repeat_penalty 1.0",
+  "eval_baseline": 0.0,
+  "eval_candidate": 0.85,
+  "trained_at": "2026-12-04, laptop CPU, PEFT (Session 15 CPU recipe), learning rate 0.001, 5 epochs, 50 steps, 1693 s",
+  "notes": "Task: question about when a contract ends, renews or can be cancelled, plus the contract record, in ONE user message -> answer with end date, start date, renewal and notice deadline, each with its cited section. Held-out: 17 of 20 passed, 6 of 9 notice deadlines right (the 60 and 90-day subtractions fail): shape learned, date arithmetic not. Served as 8-bit GGUF in Ollama (tc8-qwen05-r4, use_case/finetune/Modelfile): set repeat_penalty 1.0, the default 1.1 drops it to 13 of 20. Not usable as the agent: Week 4 harness headline 0.154 (false 'missing' claims judge, 0 to 1), against 0.769 for qwen2.5:3b prompted and 1.000 for Claude Sonnet 5.5 (closed, v2 prompt). Synthetic data only."
+}
