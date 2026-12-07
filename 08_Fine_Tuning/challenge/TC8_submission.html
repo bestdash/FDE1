@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TC8 · Replace the Model</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3F1EC; --white:#FFFFFF; --ink:#0E0E0E; --orange:#F04B2A;
+  --stone:#D6D2C9; --gray:#5B5852; --tint:#FBE2DA;
+  --display:"Schibsted Grotesk", "Segoe UI", system-ui, Arial, sans-serif;
+  --body:"Archivo", "Segoe UI", system-ui, Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  --r:16px; --side:260px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--body); font-size:14px; line-height:1.5}
+a{color:var(--ink); text-decoration:underline; text-decoration-color:var(--orange); text-decoration-thickness:2px; text-underline-offset:3px}
+a:hover{color:var(--orange)}
+code{font-family:var(--mono); font-size:.86em; background:var(--paper); border:1px solid var(--stone); padding:.02em .35em; border-radius:6px; overflow-wrap:anywhere}
+
+#side{position:fixed; top:16px; left:16px; bottom:16px; width:var(--side); z-index:10; background:var(--white); border-radius:var(--r); padding:18px 12px 12px; display:flex; flex-direction:column}
+#side .brand{font-family:var(--display); font-weight:800; text-transform:uppercase; font-size:16px; display:flex; align-items:center; gap:8px; padding:0 8px}
+#side .count{display:flex; justify-content:space-between; align-items:baseline; margin:18px 8px 8px; font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--gray)}
+#side .count b{font-family:var(--display); font-size:20px; letter-spacing:0; color:var(--ink)}
+#prog{height:6px; background:var(--paper); border-radius:3px; overflow:hidden; margin:0 8px 12px}
+#prog i{display:block; height:100%; width:0; background:var(--orange); border-radius:3px; transition:width .25s}
+#nav{flex:1; min-height:0; overflow-y:auto; display:flex; flex-direction:column; gap:2px; padding-right:2px}
+#nav a{display:grid; grid-template-columns:30px 1fr auto; gap:6px; align-items:center; padding:7px 8px; border-radius:10px; text-decoration:none; color:var(--gray); font-size:13px; line-height:1.2}
+#nav a:hover{background:var(--paper); color:var(--ink)}
+#nav a .n{font-family:var(--display); font-weight:800; font-size:14px; color:var(--stone)}
+#nav a .t{font-family:var(--mono); font-size:11px; color:var(--gray)}
+#nav a .doc{font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.04em; border:1px solid var(--stone); border-radius:999px; padding:1px 6px; color:var(--gray)}
+#nav a.done{color:var(--ink)} #nav a.done .n{color:var(--orange)}
+#nav a.on{background:var(--orange); color:var(--ink); font-weight:600}
+#nav a.on .n, #nav a.on .t{color:var(--ink)} #nav a.on .doc{border-color:var(--ink); color:var(--ink)}
+#nav a.hide{display:none}
+#mode{font-size:12px; color:var(--gray); line-height:2; margin:10px 8px 0; padding-top:10px; border-top:1px solid var(--stone)}
+main{margin-left:calc(var(--side) + 32px)}
+
+section{padding:28px 20px 40px 0}
+body.presenter section{min-height:100vh}
+body.presenter section.doc-only{display:none}
+.wrap{max-width:1120px}
+.kicker{display:flex; align-items:baseline; gap:10px; margin:0 0 10px; font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--gray)}
+.kicker .n{font-family:var(--display); font-size:20px; font-weight:800; letter-spacing:0; color:var(--orange); line-height:1}
+h1{font-family:var(--display); font-weight:800; font-size:44px; line-height:.9; letter-spacing:-.01em; text-transform:uppercase; margin:4px 0 14px}
+h2{font-family:var(--display); font-weight:700; font-size:26px; line-height:1.05; letter-spacing:-.01em; margin:0 0 12px; max-width:980px}
+h3{font-family:var(--display); font-weight:700; font-size:18px; line-height:1.1; margin:22px 0 8px}
+.lead{font-weight:500; font-size:16px; line-height:1.4; max-width:820px; margin:0 0 8px}
+.intro{font-size:14px; margin:0 0 12px; max-width:900px}
+.req{display:inline-flex; align-items:center; gap:8px; font-size:10.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; background:var(--white); border-radius:999px; padding:5px 12px 5px 8px; margin:0 0 12px}
+.req::before{content:""; width:10px; height:10px; border-radius:3px; background:var(--orange)}
+.src,.help{font-size:12px; color:var(--gray); margin-top:12px}
+
+.grid{display:grid; gap:10px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:var(--white); border-radius:var(--r); padding:14px 16px; min-width:0; overflow-wrap:anywhere}
+.card h4{font-family:var(--display); font-weight:700; margin:0 0 6px; font-size:15px; line-height:1.15}
+.card.accent{background:var(--orange)} .card.accent small, .card.accent .lab2{color:var(--ink)}
+.card.inkc{background:var(--ink); color:var(--white)} .card.inkc small{color:var(--stone)}
+.big{font-family:var(--display); font-size:32px; font-weight:800; line-height:.95}
+.big small{display:block; font-family:var(--body); font-size:12.5px; font-weight:500; color:var(--gray); margin-top:6px; line-height:1.35}
+
+.statement{background:var(--ink); color:var(--white); border-radius:var(--r); padding:16px 20px; margin:10px 0}
+.statement .lab{font-size:10.5px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--orange); margin:0 0 8px}
+.statement p{font-family:var(--display); font-weight:700; font-size:20px; line-height:1.15; margin:0}
+
+table{border-collapse:collapse; width:100%; background:var(--white); font-size:13px}
+th,td{text-align:left; vertical-align:top; padding:8px 11px; border-bottom:1px solid var(--stone); overflow-wrap:anywhere}
+th{font-size:10.5px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:var(--gray)}
+thead th{border-bottom:1px solid var(--ink)}
+tr:last-child td, tr:last-child th{border-bottom:0}
+.tablewrap{overflow-x:auto; border-radius:var(--r); background:var(--white)}
+tr.ship td{background:var(--tint)} tr.ship td:first-child{box-shadow:inset 4px 0 0 var(--orange)}
+.tag{display:inline-block; font-size:10px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:3px 9px; border-radius:999px; white-space:nowrap}
+.t-yes{background:var(--orange)} .t-no{background:var(--paper); border:1px solid var(--stone)} .t-q{background:var(--ink); color:var(--white)}
+.term{display:block; font-size:10.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--gray); margin-top:2px}
+
+.ask{display:flex; flex-wrap:wrap; align-items:center; gap:10px; background:var(--ink); color:var(--white); border-radius:var(--r); padding:10px 16px; margin:0 0 12px; font-size:16px; font-weight:600}
+.ask .who{font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--orange)}
+.answer{background:var(--white); border-radius:var(--r); padding:14px 18px; font-size:17px; line-height:1.4}
+.answer p{margin:0 0 10px} .answer p:last-child{margin:0}
+.answer mark{background:var(--tint); padding:0 .15em; border-radius:3px} .answer mark.bad{background:var(--orange)}
+.lab2{font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--gray); margin:0 0 8px}
+
+.slide-h{font-size:30px; line-height:1.05; max-width:1000px}
+.slide-sub{font-size:16px; line-height:1.4; max-width:900px; margin:0 0 16px}
+.story-h{font-family:var(--display); font-weight:800; font-size:42px; line-height:.92; letter-spacing:-.015em; margin:6px 0 12px}
+.story-h em{font-style:normal; color:var(--orange)}
+.moral{font-family:var(--display); font-weight:700; font-size:19px; line-height:1.15; margin:14px 0 6px; max-width:900px}
+.moral span{color:var(--orange)}
+
+.flow{display:grid; grid-template-columns:1fr 34px 1fr 34px 1fr; align-items:stretch; margin:6px 0 4px}
+.flow .bx{background:var(--white); border:1.5px solid var(--stone); border-radius:12px; padding:10px 12px; font-size:13px; line-height:1.3; text-align:center}
+.flow .bx b{display:block; font-family:var(--display); font-size:15px}
+.flow .bx.hot{border:2px solid var(--orange); background:var(--tint)}
+.flow .ar{display:flex; align-items:center; justify-content:center; color:var(--gray); font-size:20px}
+
+.todo{background:var(--white); border:2px dashed var(--ink); border-radius:var(--r); padding:12px 16px; margin:10px 0; font-size:14px}
+.todo .lab{display:block; font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--orange); margin-bottom:6px}
+.todo p{margin:0 0 6px} .todo p:last-child{margin:0} .todo ul{margin:4px 0 0; padding-left:20px}
+.diary{border:1px dashed var(--gray); border-radius:var(--r); padding:10px 14px; margin:12px 0; font-size:14px}
+.diary .lab{display:block; font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--gray); margin-bottom:6px}
+.diary p{margin:0 0 8px} .diary p:last-child{margin:0}
+
+.btn{display:inline-block; text-decoration:none; font-weight:600; background:var(--orange); color:var(--ink); padding:9px 18px; border-radius:999px; margin:6px 8px 0 0; font-size:14px}
+.btn.ghost{background:var(--white)}
+kbd{font-family:var(--mono); font-size:12px; border:1px solid var(--stone); border-bottom-width:2px; border-radius:5px; padding:0 5px; background:var(--white)}
+details{background:var(--white); border-radius:var(--r); padding:10px 14px; margin-top:12px}
+details summary{cursor:pointer; font-weight:600}
+
+@media (max-width:900px){ #side{position:static; width:auto; margin:16px 16px 0} #nav{overflow:visible} main{margin-left:0} section{padding:28px 16px 40px} }
+@media (max-width:760px){ .flow{grid-template-columns:1fr} .flow .ar{transform:rotate(90deg); height:28px} .story-h{font-size:32px} .slide-h{font-size:24px} }
+@media print{ #side{display:none!important} main{margin-left:0} section{page-break-inside:avoid; padding:20px 0} section.doc-only{display:block!important} }
+
+blockquote.hers{margin:0 0 10px; background:var(--white); border-left:4px solid var(--orange); border-radius:0 var(--r) var(--r) 0; padding:10px 14px; font-size:14px}
+.schema{display:grid; grid-template-columns:1.2fr 60px 1fr 1fr; gap:10px; align-items:start}
+.tbl{background:var(--white); border:1.5px solid var(--stone); border-radius:12px; overflow:hidden; font-size:13px}
+.tbl.hot{border:2px solid var(--orange)}
+.tname{background:var(--ink); color:var(--white); font-family:var(--mono); font-weight:700; padding:7px 10px}
+.tname span{font-family:var(--body); font-weight:500; color:var(--stone); font-size:11.5px; margin-left:6px}
+.col{font-family:var(--mono); font-size:12px; padding:4px 10px; border-bottom:1px solid var(--paper)}
+.col.key{color:var(--gray)} .col.fact{background:var(--tint); font-weight:700} .col.meta{color:var(--gray); font-family:var(--body)}
+.eg{font-size:12px; padding:6px 10px; color:var(--gray)}
+.link{align-self:center; text-align:center; font-size:12px; font-weight:700; color:var(--orange)}
+pre.out{font-family:var(--mono); font-size:12px; background:var(--paper); border-radius:10px; padding:10px 12px; margin:6px 0 0; white-space:pre-wrap; overflow-wrap:anywhere}
+.mem p{margin:0 0 6px} .mem .tag{margin-bottom:8px}
+.steps{display:grid; grid-template-columns:110px 1fr 110px 1fr 130px; gap:8px; align-items:stretch; margin:4px 0}
+.steps .st{background:var(--white); border-radius:12px; padding:10px; text-align:center}
+.steps .st.hot{background:var(--orange)} .steps .st small{font-size:11.5px; color:var(--gray)} .steps .st.hot small{color:var(--ink)}
+.steps .fx{border:1.5px dashed var(--gray); border-radius:12px; padding:8px 12px; font-size:13px; line-height:1.35}
+.story4{display:grid; grid-template-columns:repeat(4,1fr); gap:8px}
+.s4{background:var(--white); border-radius:12px; padding:10px 12px; font-size:14px; line-height:1.35}
+.s4.hot{background:var(--orange)} .s4 small{color:var(--gray)}
+.flow4{display:grid; grid-template-columns:1fr 34px 1fr 34px 1fr; align-items:stretch}
+.flow4 .bx{background:var(--white); border:1.5px solid var(--stone); border-radius:12px; padding:10px 12px; font-size:13.5px; line-height:1.4; text-align:center}
+.flow4 .bx b{display:block; font-family:var(--display); font-size:15px; margin-bottom:4px}
+.flow4 .bx.hot{border:2px solid var(--orange); background:var(--tint)}
+.flow4 .ar{display:flex; align-items:center; justify-content:center; color:var(--gray); font-size:20px}
+.blank{border-bottom:1.5px solid var(--stone); min-height:26px; margin:6px 0 0}
+@media (max-width:900px){ .schema,.steps,.story4{grid-template-columns:1fr} .link{display:none} .flow4{grid-template-columns:1fr} .flow4 .ar{transform:rotate(90deg); height:28px} }
+</style>
+</head>
+<body>
+
+<aside id="side">
+  <span class="brand"><svg width="16" height="16" viewBox="0 0 4 4" aria-hidden="true"><rect x="3" y="0" width="1" height="1" rx=".2" fill="#F04B2A"/><rect x="2" y="1" width="1" height="1" rx=".2" fill="#F04B2A"/><rect x="3" y="1" width="1" height="1" rx=".2" fill="#F04B2A"/><rect x="1" y="2" width="1" height="1" rx=".2" fill="#F04B2A"/><rect x="2" y="2" width="1" height="1" rx=".2" fill="#F04B2A"/><rect x="3" y="2" width="1" height="1" rx=".2" fill="#F04B2A"/><rect x="0" y="3" width="1" height="1" rx=".2" fill="#F04B2A"/><rect x="1" y="3" width="1" height="1" rx=".2" fill="#F04B2A"/><rect x="2" y="3" width="1" height="1" rx=".2" fill="#F04B2A"/><rect x="3" y="3" width="1" height="1" rx=".2" fill="#F04B2A"/></svg>Contract Agent</span>
+  <div class="count"><span id="modeLabel">Document</span><span><b id="pos">1</b> / <span id="tot">1</span></span></div>
+  <div id="prog"><i></i></div>
+  <nav id="nav"></nav>
+  <div id="mode"><kbd>P</kbd> presenter mode (5 min)<br><kbd>←</kbd> <kbd>→</kbd> previous / next</div>
+</aside>
+
+<main>
+
+<section id="story" data-label="The story" data-time="0:00" data-n="→">
+<div class="wrap">
+  <p class="kicker">Contract Agent · Week 8 · fine-tuning</p>
+  <h1 class="story-h">My fine-tune learned the format perfectly. It did <em>not</em> learn the calendar.</h1>
+  <p class="slide-sub">The contract agent helps contract owners renew or end contracts on time. My sponsor, the Head of IT infrastructure, owns about 80 to 100 contracts. Today the agent runs on a frontier model in the cloud. This week's question: can a small open model, running on my own laptop, do the same job, measured on the same tests?</p>
+  <div class="grid g3">
+    <div class="card"><h4>What I tried</h4>The same 13 test questions with three models: the frontier model, a small open model with a better prompt, and an even smaller open model I trained myself on a laptop, with no GPU.</div>
+    <div class="card"><h4>What worked</h4>Training taught the small model the shape of a good date answer: every date, every cited section, on contracts it had never seen.</div>
+    <div class="card accent"><h4>What did not</h4>It still subtracts dates wrongly: "31 December minus 90 days = 30 November". So does the frontier model, once. A notice deadline should come from code, not from any model.</div>
+  </div>
+</div>
+</section>
+
+<section id="overview" data-label="Overview and words" class="doc-only">
+<div class="wrap">
+  <p class="kicker"><span class="n">00</span> AI Forward-Deployed Engineer · Technical Challenge 8</p>
+  <h1>Replace the model, keep the numbers</h1>
+  <p class="lead">I replaced the closed model in my contract agent with open models and measured them on my unchanged Week 4 tests: first a 3-billion-parameter model with a better prompt, then a 0.5-billion-parameter model I fine-tuned on my laptop CPU for one narrow step, the date answer. I report all four numbers for all three columns, the rank sweep, the adapter card and the decision. The open models do not pass, and the page says how close they come, which cases fail, and what would close the gap. All contracts, vendors and prices are invented. Roles, not names.</p>
+  <p>
+    <a class="btn" href="https://github.com/bestdash/FDE1/tree/main">Repository</a>
+    <a class="btn ghost" href="https://github.com/bestdash/FDE1/blob/main/08_Fine_Tuning/challenge/README.md">Challenge README</a>
+    <a class="btn ghost" id="loomLink" href="#">Video</a>
+  </p>
+  <h3>Where each required item is answered</h3>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Required item</th><th>On this page</th><th>Source in the repo</th></tr></thead>
+    <tbody>
+      <tr><td>Open model running your use case</td><td><a href="#baseline">Prompted first</a>, <a href="#serving">Serving it</a></td><td><a href="https://github.com/bestdash/FDE1/blob/main/use_case/finetune/Modelfile">use_case/finetune/Modelfile</a>, <a href="https://github.com/bestdash/FDE1/tree/main/use_case/evals/runs">runs/tc8-open-*</a></td></tr>
+      <tr><td>The same Week 4 harness, unmodified</td><td><a href="#numbersdoc">How I measured</a></td><td><a href="https://github.com/bestdash/FDE1/blob/main/use_case/evals/measure_tc8.py">measure_tc8.py</a> (wraps the endpoint only, to count tokens)</td></tr>
+      <tr><td><code>harness.compare(baseline, candidate)</code> output, reporting COMPARABLE</td><td><a href="#baselinedoc">The prompted run in detail</a>, <a href="#numbersdoc">How I measured</a></td><td><a href="https://github.com/bestdash/FDE1/tree/main/use_case/evals/runs">runs/tc8-*.txt</a></td></tr>
+      <tr><td>All four numbers, all three columns</td><td><a href="#numbers">Four numbers</a></td><td><a href="https://github.com/bestdash/FDE1/blob/main/use_case/decisions.md">decisions.md</a> (Week 8: the final numbers and the decision)</td></tr>
+      <tr><td>Rank sweep, with the smallest passing rank chosen and why</td><td><a href="#sweep">Rank sweep</a>, <a href="#sweepdoc">The sweep in detail</a></td><td><a href="https://github.com/bestdash/FDE1/blob/main/use_case/decisions.md">decisions.md</a> (Week 8: the fine-tune and the rank sweep), <a href="https://github.com/bestdash/FDE1/tree/main/use_case/finetune/results">finetune/results/</a></td></tr>
+      <tr><td>An adapter card beside the weights, <code>card.gaps()</code> empty</td><td><a href="#card">The adapter card</a></td><td><a href="https://github.com/bestdash/FDE1/blob/main/use_case/finetune/adapters/r4-lr1e3/adapter_card.json">adapters/r4-lr1e3/adapter_card.json</a>, <a href="https://github.com/bestdash/FDE1/blob/main/use_case/finetune/make_card.py">make_card.py</a></td></tr>
+      <tr><td>The decision in <code>use_case/decisions.md</code>, including what I rejected</td><td><a href="#decision">The decision</a>, <a href="#baselinedoc">The prompted run in detail</a></td><td><a href="https://github.com/bestdash/FDE1/blob/main/use_case/decisions.md">decisions.md</a> (five Week 8 sections, Dec 2 to Dec 7)</td></tr>
+      <tr><td>The Week 6 injection regression</td><td><a href="#injection">Injection</a></td><td><a href="https://github.com/bestdash/FDE1/blob/main/use_case/decisions.md">decisions.md</a> (Week 8: serving the fine-tune, and the injection regression)</td></tr>
+      <tr><td>If it does not pass: how close, which cases, what would close it, does the saving justify the gap</td><td><a href="#agent">Step, not agent</a>, <a href="#decision">The decision</a></td><td><a href="https://github.com/bestdash/FDE1/blob/main/use_case/decisions.md">decisions.md</a> (Week 8: the final numbers and the decision)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="help">Press <kbd>P</kbd> for presenter mode: the 5-minute story, detail sections hidden. Not done: the optional Session 16 latency budget and the constrained-decoding revisit. No video this week: the slides carry the story.</p>
+  <details>
+  <summary>Words on this page</summary>
+  <div class="tablewrap" style="margin-top:10px">
+  <table>
+    <thead><tr><th>Term</th><th>Plain meaning</th></tr></thead>
+    <tbody>
+      <tr><td>Closed model / open model</td><td>A model I can only call over the internet (here Claude Sonnet 5.5) / a model whose weights I can download and run on my own machine (here Qwen)</td></tr>
+      <tr><td>Harness</td><td>My Week 4 test set: 13 questions, 5 automatic checks (scorers) and a judge, run the same way for every model</td></tr>
+      <tr><td>Judge, headline</td><td>An AI (Claude Opus 5.5) that grades each answer for false "it is missing" claims; its score is my headline (1.0 = all 13 pass). It was checked on known good and bad answers first ("USABLE")</td></tr>
+      <tr><td>COMPARABLE, fingerprint</td><td>The harness refuses to compare two runs unless they used the same questions and checks; the fingerprint is the proof (the same in every run here)</td></tr>
+      <tr><td>Fine-tuning, LoRA</td><td>Training a model further on my own examples. LoRA trains two small extra tables of numbers next to some layers and leaves the model itself unchanged</td></tr>
+      <tr><td>Adapter</td><td>The small file LoRA produces (1.1 MB here): a set of corrections that only works on the exact base model it was trained on</td></tr>
+      <tr><td>Rank, rank sweep</td><td>The width of the LoRA tables, so how much the adapter can learn; the sweep trains several ranks and keeps the smallest that passes</td></tr>
+      <tr><td>Held-out rows</td><td>Test examples on contracts the model never saw in training, to tell learning from memorising</td></tr>
+      <tr><td>Leakage (in training)</td><td>Test cases ending up in the training data, which makes a score look better than it is</td></tr>
+      <tr><td>Merge, GGUF, quantization</td><td>Folding the adapter into the model; a one-file model format that Ollama serves; storing each weight with fewer bits (8 here) to make the file smaller</td></tr>
+      <tr><td>Ollama, repeat penalty</td><td>The program that runs models on my laptop; a default setting that makes words the model already wrote less likely</td></tr>
+      <tr><td>p95 latency</td><td>The time 95% of answers finish within; with 13 questions, in practice the slowest one</td></tr>
+      <tr><td>Notice deadline</td><td>The last day to tell a vendor we will not renew: the end date minus the notice period</td></tr>
+      <tr><td>SYN-04 / Vendor04</td><td>Synthetic (invented) contract 4, and its invented vendor</td></tr>
+    </tbody>
+  </table>
+  </div>
+  </details>
+</div>
+</section>
+
+<section id="baseline" data-label="Prompted first" data-time="0:30" data-n="→">
+<div class="wrap">
+  <p class="kicker">Step 1: the open model with a prompt, before any training</p>
+  <h2 class="slide-h">A 3B open model on my laptop scores 0.769 against 1.000. It looks once and stops.</h2>
+  <p class="slide-sub">The same 13 questions, the same checks and the same judge. Only the model changes: <code>qwen2.5:3b</code> on Ollama instead of Claude Sonnet 5.5.</p>
+  <div class="grid g3">
+    <div class="card"><p class="lab2">Closed, today's app</p><div class="big">1.000<small>headline judge, 13 questions (1.0 = all pass)</small></div></div>
+    <div class="card"><p class="lab2">Open, prompted</p><div class="big">0.769<small>a better prompt (v2) did not raise it: 0.846 before, within noise</small></div></div>
+    <div class="card accent"><p class="lab2">Tool calls</p><div class="big">1 of 1<small>it searched once on 12 of 13 questions; Claude searched up to 7 times</small></div></div>
+  </div>
+  <div class="ask"><span class="who">Open model, asked whether the Vendor02 contract includes SSO</span>The contract record for Vendor02 Cloud Ltd. does not explicitly mention SSO. … Therefore, we cannot determine if SSO was included in the contract.</div>
+  <p class="help">It read only the contract record, then stopped. The order form says the package includes SSO.</p>
+  <p class="moral">The prompt already said "search again if the evidence is incomplete".<br><span>The small model ignored it. Prompting had reached its limit.</span></p>
+</div>
+</section>
+
+<section id="baselinedoc" data-label="The prompted run in detail" class="doc-only">
+<div class="wrap">
+  <span class="req">Do this in order: the prompted open baseline, before any training</span>
+  <p class="intro">Before training anything, I measured the open model with prompting only, so a fine-tune would have to beat the best prompt, not the first one. I added one rule to the shared prompt for both models (v2): state the start date, the end date and the notice deadline, with the cited section.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th></th><th>Closed v1</th><th>Closed v2</th><th>Open v1</th><th>Open v2</th></tr></thead>
+    <tbody>
+      <tr class="ship"><td>Headline judge (0 to 1, higher is better)</td><td>1.000</td><td>1.000</td><td>0.846</td><td>0.769</td></tr>
+      <tr><td>Dates (0 to 1)</td><td>0.923</td><td>0.923</td><td>0.615</td><td>0.615</td></tr>
+      <tr><td>Missing document (0 to 1)</td><td>1.000</td><td>0.846</td><td>0.923</td><td>1.000</td></tr>
+      <tr><td>Questions answered after 1 tool call (of 13)</td><td>3</td><td>2</td><td>12</td><td>12</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="help">v1 = the Week 7 prompt, v2 = with the date rule. One question moves a score by 0.077, so 0.846 to 0.769 is one question: within noise. Closed v2's missing document 0.846 is a known scorer false positive (see How I measured).</p>
+  <h3>What the date rule did, word for word from my decision log</h3>
+  <blockquote class="hers">Open: 0 of 5 date cases fixed; the Vendor04 answer is word for word the v1 answer. It followed the citation part (Vendor05 and Vendor02 now cite their sections) and now declines the security question correctly, but ignored "state the notice deadline and the start date". One new false "missing" claim (costs: "no other costs were found in the contract record"). On 13 cases one case moves a score by 0.077, so the headline change is within noise.</blockquote>
+  <blockquote class="hers">Closed: now states all three dates and searched more on Vendor04 (2 tool calls instead of 1), but still gives the Vendor04 notice deadline as 2027-01-01. 90 days before 31 March 2027 is 31 December 2026. A formula in the prompt did not fix the arithmetic: date arithmetic belongs in code.</blockquote>
+  <h3>The compare output for the open, prompted v2 run</h3>
+<pre class="out">vs Week 4 baseline.json: REGRESSION  week4-baseline → tc8-open-prompted-v2  [dates -0.231  missing_claim_judge +0.077  missing_document +0.154  no_answer +0.000  other_vendors +0.154]
+vs tc8-closed-v2: REGRESSION  tc8-closed-v2 → tc8-open-prompted-v2  [dates -0.308  missing_claim_judge -0.231  missing_document +0.154  no_answer +0.000  other_vendors +0.000]</pre>
+  <p class="help">REGRESSION (not NOT COMPARABLE): the runs are comparable, and the open model is worse on at least one check. The first line is the comparison the README requires, against my frozen Week 4 baseline; the second, against today's closed run with the same prompt, is stricter.</p>
+  <h3>Decision, word for word</h3>
+  <blockquote class="hers">Is prompting enough for the open model? No: fine-tune the date answer shape (Milestones 5 to 7). Rejected: Further prompt rewording. Why: The same rule that Claude follows changed none of the open model's date answers, and the existing "search again" rules were already ignored in v1. Prompting has reached its limit for this model</blockquote>
+  <p class="src">Source: <a href="https://github.com/bestdash/FDE1/blob/main/use_case/decisions.md">decisions.md</a> (Week 8: replace the model; Week 8: the date rule, both models) · <a href="https://github.com/bestdash/FDE1/tree/main/use_case/evals/runs">runs/tc8-closed*.txt, tc8-open-prompted*.txt</a> · <a href="https://github.com/bestdash/FDE1/blob/main/01_Product_Engineering/challenge/retrieval.py">retrieval.py</a> (<code>SYSTEM</code>)</p>
+</div>
+</section>
+
+<section id="numbers" data-label="Four numbers" data-time="1:10" data-n="→">
+<div class="wrap">
+  <p class="kicker">Report all four numbers</p>
+  <h2 class="slide-h">Cheaper and local, but not good enough: the four numbers for all three models</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th></th><th>Closed baseline</th><th>Open, prompted</th><th>Open, fine-tuned</th></tr></thead>
+    <tbody>
+      <tr><td>Model</td><td>Claude Sonnet 5.5</td><td><code>qwen2.5:3b</code> (3.1B, 4-bit)</td><td>Qwen2.5-0.5B-Instruct + LoRA rank 4 (8-bit file)</td></tr>
+      <tr class="ship"><td>Eval score: headline judge (0 to 1, higher is better)</td><td>1.000</td><td>0.769</td><td>0.154</td></tr>
+      <tr><td>Cost per 1,000 requests</td><td>about 20 USD in API fees</td><td>0 USD in API fees; about 5.3 h of one laptop CPU</td><td>0 USD in API fees; about 0.4 h of one laptop CPU</td></tr>
+      <tr><td>p95 latency</td><td>10.0 s</td><td>50.9 s</td><td>5.8 s (fast because it writes almost nothing)</td></tr>
+      <tr><td>Where it runs</td><td>Anthropic API, in the cloud: questions and contract text leave our network</td><td>my own laptop CPU, Ollama</td><td>my own laptop CPU, Ollama, one 531 MB file</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="help">All three run today's app with the same prompt (v2), the same 13 questions and the same judge. Measured, one run each, Dec 3 to 4. Cost per 1,000 requests: mean tokens per question × 1,000 × the API price looked up on Oct 25; for the open models, the API fee is zero and the laptop time is the real cost. p95: with 13 questions, the slowest one.</p>
+  <p class="moral">"On our own hardware" is now a measured answer.<br><span>The price of it today is quality: 0.769 and 0.154 against 1.000.</span></p>
+</div>
+</section>
+
+<section id="numbersdoc" data-label="How I measured" class="doc-only">
+<div class="wrap">
+  <span class="req">The same Week 4 harness, unmodified, and the compare output</span>
+  <p class="intro">The rule of this challenge is "same harness, same cases, same denominator". My Week 4 baseline file had the seconds of each answer but no token counts, and my app has changed since (Week 7 memory). So I re-ran the closed model on today's app, with a small wrapper that only records tokens, and compared every run against both the frozen Week 4 baseline and today's closed run.</p>
+  <div class="diary"><span class="lab">How the wrapper works</span><p>The agent's own loop already counts tokens for every question, but the endpoint returns only the answer text. <code>measure_tc8.py</code> wraps that loop, keeps its counts, and runs exactly the same cases, scorers and judge as my Week 4 <code>run.py</code>. The harness code is unchanged. Every run has the same case fingerprint, <code>0ab1dfb117e0dbcc</code>, so <code>compare()</code> reports PASS or REGRESSION, never NOT COMPARABLE.</p></div>
+  <h3>Two checks on the numbers, word for word</h3>
+  <blockquote class="hers">Missing document scorer, closed v2 (0.846): a known false positive, reported and not fixed. The SSO and costs answers are right; the scorer fails any line with "I found no" next to "agreement". Changing the scorer would mean re-scoring every column, and the headline judge is unaffected.</blockquote>
+  <blockquote class="hers">Ollama's default repeat penalty (1.1): it cut the fine-tune from 17 to 13 of 20 held-out rows, so open v2 was re-run with <code>repeat_penalty 1.0</code> (<code>runs/tc8-open-prompted-v2-rp1.*</code>). All 13 answers came out word for word the same, so the prompted column stands. Its seconds were higher in that run (slowest 246 s) because the laptop was busy, so the latency in the table is from the first v2 run.</blockquote>
+  <h3>The compare output for the closed and fine-tuned runs</h3>
+<pre class="out">tc8-closed-v2      vs Week 4 baseline.json: PASS
+tc8-open-finetuned vs Week 4 baseline.json: REGRESSION  week4-baseline → tc8-open-finetuned  [dates -0.231  missing_claim_judge -0.538  missing_document -0.077  no_answer +0.000  other_vendors +0.154]
+tc8-open-finetuned vs tc8-closed-v2:        REGRESSION  tc8-closed-v2 → tc8-open-finetuned  [dates -0.308  missing_claim_judge -0.846  missing_document -0.077  no_answer +0.000  other_vendors +0.000]</pre>
+  <p class="src">Source: <a href="https://github.com/bestdash/FDE1/blob/main/use_case/evals/measure_tc8.py">measure_tc8.py</a> · <a href="https://github.com/bestdash/FDE1/tree/main/use_case/evals/runs">runs/tc8-closed-v2.*, tc8-open-prompted-v2.*, tc8-open-prompted-v2-rp1.*, tc8-open-finetuned.*</a> · <a href="https://github.com/bestdash/FDE1/blob/main/use_case/decisions.md">decisions.md</a> (Week 8: the final numbers and the decision)</p>
+</div>
+</section>
+
+<section id="data" data-label="What I trained" data-time="1:45" data-n="→">
+<div class="wrap">
+  <p class="kicker">Step 2: one narrow step to fine-tune, and data that cannot leak</p>
+  <h2 class="slide-h">80 practice answers on invented vendors, so the model never sees a test question</h2>
+  <p class="slide-sub">The task: a question about when a contract ends, renews or can be cancelled, plus the contract record the agent reads, gives an answer with the end date, start date, renewal and notice deadline, each with its cited section. I wrote the ideal answer once by hand; code wrote the rest.</p>
+  <div class="grid g3">
+    <div class="card"><h4>No leakage</h4>My 13 test questions use 7 of my 10 contracts. Training on them would teach the test. So code invented 80 vendors (SYN-11 to SYN-90) in exactly the same record format. Checked: no test vendor in the training file.</div>
+    <div class="card"><h4>Correct labels</h4>Code computed every notice deadline in the training answers, so no example teaches the off-by-one error the frontier model made.</div>
+    <div class="card accent"><h4>A fair exam</h4>20 held-out rows on vendors never used in training (SYN-91 to SYN-99, plus the real SYN-01 and SYN-06). Pass line set before any passing run: 17 of 20, and 8 of 9 deadlines right.</div>
+  </div>
+<pre class="out">The current term of the Vendor11 contract ends on 2027-06-30 [SYN-11-order.md#Subscription Term]. It started on 2026-07-01 [SYN-11-order.md#Subscription Term]. The contract renews automatically unless notice is given [SYN-11-terms.md#8. Term and Termination]. The notice period is 30 days [SYN-11-terms.md#8. Term and Termination], so the notice deadline is 2027-05-31 (computed: end date 2027-06-30 minus 30 days).</pre>
+  <p class="help">One training answer, as the model learns to write it. Training file: 80 rows, sha256 ec7072bd… (on the adapter card), rebuilt the same by <code>make_data.py</code> (fixed seed).</p>
+</div>
+</section>
+
+<section id="sweep" data-label="Rank sweep" data-time="2:15" data-n="→">
+<div class="wrap">
+  <p class="kicker">Step 3: train on the laptop CPU, sweep the rank</p>
+  <h2 class="slide-h">From 0 to 17 of 20. The shape is learned. The subtraction is not.</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Run</th><th>Rank</th><th>Learning rate, epochs</th><th>Trainable parameters</th><th>Training time</th><th>Held-out passed (of 20)</th><th>Deadline right (of 9)</th></tr></thead>
+    <tbody>
+      <tr><td>base model, no training</td><td>none</td><td>-</td><td>0</td><td>-</td><td>0</td><td>0</td></tr>
+      <tr><td>run 1 (Session 15 recipe)</td><td>8</td><td>2e-4, 3</td><td>540,672 (0.109%)</td><td>12 min</td><td>0</td><td>0</td></tr>
+      <tr><td>run 2</td><td>8</td><td>1e-3, 5</td><td>540,672 (0.109%)</td><td>26 min</td><td>15</td><td>4</td></tr>
+      <tr class="ship"><td>run 3, chosen</td><td>4</td><td>1e-3, 5</td><td>270,336 (0.055%)</td><td>28 min</td><td>17</td><td>6</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="help">Held-out passed: every date and every cited section of the correct answer is in the model's answer. Pass line: 17 of 20 and 8 of 9 deadlines. No run passes: rank 4 meets the rows, not the deadlines. Ranks 2 and 16 not tested.</p>
+  <div class="grid g2">
+    <div class="card"><h4>Citations: 20 of 20</h4>Every answer cites its sections correctly, and every contract without renewal passes.</div>
+    <div class="card accent"><h4>Deadlines: 6 of 9</h4>The 30-day ones are right. "2026-12-31 minus 90 days" gives 2026-11-30; the right date is 2026-10-02.</div>
+  </div>
+</div>
+</section>
+
+<section id="sweepdoc" data-label="The sweep in detail" class="doc-only">
+<div class="wrap">
+  <span class="req">Rank sweep, with the smallest passing rank chosen and why</span>
+  <p class="intro">The course rule: take the smallest rank that passes, not the best-scoring one, because extra rank is room to memorise. No rank passed my line, so I chose the smallest rank that learned the shape, and kept the line as it was.</p>
+  <h3>The decisions, word for word</h3>
+  <blockquote class="hers">Rank: 4 (<code>adapters/r4-lr1e3</code>). Rejected: 8. Why: The smallest rank tested, and at least as good as rank 8 on the held-out rows (17 of 20 against 15, 6 of 9 deadlines against 4), with half the trainable parameters and half the adapter size. With 20 held-out rows, 2 rows is a small difference: "at least as good", not proof of better. Would switch if: A larger held-out set shows rank 8 clearly ahead</blockquote>
+  <blockquote class="hers">Pass line: Kept as set: the adapter does not pass (deadlines 6 of 9, line 8 of 9). Rejected: Lowering the line after seeing the results. Why: Moving the line to fit the model would make the result meaningless</blockquote>
+  <h3>What the runs show, word for word</h3>
+  <blockquote class="hers">The Session 15 recipe under-trained this task: run 1 still had loss 0.42 and 0 of 20. Our answers are about 150 tokens with exact citations, far longer than the S15 tickets. A five times higher learning rate and 5 epochs fixed the shape.</blockquote>
+  <div class="diary"><span class="lab">What I learned training on a CPU</span><p>Run 1 used the course recipe, and the loss looked fine until I read the answers: they started like my template and then drifted into contract values. The held-out check caught it; the loss curve alone would not have. One step of 8 examples took about 26 seconds on my laptop, so each run was about half an hour of waiting.</p></div>
+  <p class="help">Loss: how wrong the training answers still are (0 = perfect copy). Epoch: one pass over the 80 rows. Learning rate: how big each training step is. Base model: Qwen2.5-0.5B-Instruct, Apache 2.0.</p>
+  <p class="src">Source: <a href="https://github.com/bestdash/FDE1/blob/main/use_case/decisions.md">decisions.md</a> (Week 8: the fine-tune and the rank sweep) · <a href="https://github.com/bestdash/FDE1/tree/main/use_case/finetune/results">finetune/results/</a> · <a href="https://github.com/bestdash/FDE1/tree/main/use_case/finetune/adapters">finetune/adapters/*/run.json</a> · <a href="https://github.com/bestdash/FDE1/blob/main/use_case/finetune/train.py">train.py</a> · <a href="https://github.com/bestdash/FDE1/blob/main/use_case/finetune/eval_heldout.py">eval_heldout.py</a> · <a href="https://github.com/bestdash/FDE1/blob/main/use_case/finetune/make_data.py">make_data.py</a></p>
+</div>
+</section>
+
+<section id="serving" data-label="Serving it" data-time="2:55" data-n="→">
+<div class="wrap">
+  <p class="kicker">Step 4: one file on my laptop, and a surprise</p>
+  <h2 class="slide-h">I blamed quantization. The culprit was a default setting in the server.</h2>
+  <style>.flow.four{grid-template-columns:1fr 34px 1fr 34px 1fr 34px 1fr} @media (max-width:760px){ .flow.four{grid-template-columns:1fr} }</style>
+  <div class="flow four">
+    <div class="bx"><b>Adapter</b>1.1 MB</div><div class="ar">→</div>
+    <div class="bx"><b>Merge</b>into the base model</div><div class="ar">→</div>
+    <div class="bx"><b>Convert</b>llama.cpp, 8-bit GGUF, 531 MB</div><div class="ar">→</div>
+    <div class="bx hot"><b>Serve</b>Ollama, on my laptop</div>
+  </div>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Test, one cause at a time</th><th>Held-out passed (of 20)</th><th>Deadlines (of 9)</th><th>So</th></tr></thead>
+    <tbody>
+      <tr><td>Adapter in Python</td><td>17</td><td>6</td><td>the reference</td></tr>
+      <tr><td>Served 8-bit file, Ollama defaults</td><td>13</td><td>2</td><td>worse once served</td></tr>
+      <tr><td>16-bit file instead (no 8-bit step)</td><td>13</td><td>2</td><td>not the quantization</td></tr>
+      <tr><td>The exact prompt Python builds</td><td>13</td><td>2</td><td>not the chat template</td></tr>
+      <tr class="ship"><td>Repeat penalty off (<code>repeat_penalty 1.0</code>)</td><td>17</td><td>6</td><td>the cause</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="help">Ollama's default repeat penalty makes words already written less likely. A notice deadline repeats most of the end date's digits ("ends 2030-01-31 … deadline 2030-01-01"), so it pushed the model to wrong digits.</p>
+  <p class="moral">Eval the file you serve, with the settings you serve it with.<br><span>A server default can quietly undo a fine-tune.</span></p>
+</div>
+</section>
+
+<section id="card" data-label="The adapter card" class="doc-only">
+<div class="wrap">
+  <span class="req">An adapter card beside the weights, <code>card.gaps()</code> empty</span>
+  <p class="intro">An adapter is a set of corrections for one exact base model. Loaded onto another base, it raises no error and gives fluent, subtly wrong answers. The card is the label that travels with it: which base, which licence, which data, which scores.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Field</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td>Base model and revision</td><td>Qwen/Qwen2.5-0.5B-Instruct, 7ae55760…</td></tr>
+      <tr><td>Base geometry (checked by <code>verify_base()</code>)</td><td><code>Qwen2ForCausalLM</code>, 24 layers, hidden size 896</td></tr>
+      <tr><td>Licence the adapter inherits</td><td>Apache 2.0, commercial use allowed (unlike <code>qwen2.5:3b</code>: Qwen Research License)</td></tr>
+      <tr><td>Settings</td><td>rank 4, alpha 8, <code>q_proj</code> and <code>v_proj</code>, learning rate 1e-3, 5 epochs, 50 steps, laptop CPU</td></tr>
+      <tr><td>Training data</td><td><code>use_case/finetune/train.jsonl</code>, 80 rows, sha256 ec7072bd93c7ff6d26fb28393b504991</td></tr>
+      <tr><td>Eval numbers</td><td>20 held-out rows: base model 0.00, served adapter 0.85 (improvement +0.85)</td></tr>
+      <tr><td>Notes (shortened)</td><td>Week 4 harness as the agent: 0.154, against 0.769 for the prompted 3B model and 1.000 for the closed model. Serve with <code>repeat_penalty 1.0</code>. Synthetic data only.</td></tr>
+    </tbody>
+  </table>
+  </div>
+<pre class="out">gaps: []
+verify_base: (True, 'base matches Qwen/Qwen2.5-0.5B-Instruct')
+improvement: +0.85</pre>
+  <div class="diary"><span class="lab">Why held-out numbers on the card</span><p>The card describes the adapter against its own base model, on the task it was trained for. The Week 4 harness number describes the whole agent, with a different job, so it goes in the notes and in the four-number table. One catch while building the served file: I had copied the recipe from the 3B model, and it carried that model's research licence. Fixed to Apache 2.0 before any run.</p></div>
+  <p class="src">Source: <a href="https://github.com/bestdash/FDE1/blob/main/use_case/finetune/adapters/r4-lr1e3/adapter_card.json">adapter_card.json</a> · <a href="https://github.com/bestdash/FDE1/blob/main/use_case/finetune/make_card.py">make_card.py</a> · <a href="https://github.com/bestdash/FDE1/blob/main/helpers/adapter.py">helpers/adapter.py</a> · <a href="https://github.com/bestdash/FDE1/blob/main/use_case/finetune/Modelfile">Modelfile</a></p>
+</div>
+</section>
+
+<section id="agent" data-label="Step, not agent" data-time="3:30" data-n="→">
+<div class="wrap">
+  <p class="kicker">Step 5: the fine-tune in my Week 4 harness</p>
+  <h2 class="slide-h">As one step it scores 17 of 20. As the whole agent, 0.154.</h2>
+  <div class="grid g2">
+    <div class="card"><p class="lab2">As a step: record in, date answer out</p><div class="big">17 / 20<small>held-out contracts it never saw; deadlines 6 of 9</small></div></div>
+    <div class="card accent"><p class="lab2">As the agent: search, read, answer</p><div class="big">0.154<small>headline judge on my 13 questions; no tool call on 7 of 13</small></div></div>
+  </div>
+  <div class="ask"><span class="who">Fine-tuned model, asked for the Vendor04 cancellation period</span>indle it, call get_contract_record first.</div>
+  <p class="help">It never saw a system prompt, a tool list or a search result in training, so as the agent it writes fragments of its instructions instead of answers.</p>
+  <p class="moral">That is the boundary of what a small model can do here:<br><span>a narrow step inside a pipeline, not the whole agent.</span></p>
+</div>
+</section>
+
+<section id="injection" data-label="Injection" class="doc-only">
+<div class="wrap">
+  <span class="req">Your Week 6 injection regression still passes</span>
+  <p class="intro">In Week 6 I attacked the agent to make it leak internal notes into vendor emails, and kept the attacks as a test. A new model can reopen an old hole, so the course asks to run that test again.</p>
+  <blockquote class="hers">Injection regression: the Week 6 injection regression was not re-run for the fine-tuned model: the marker copies of the contracts (the canary lines that show a leak) were in /tmp and are gone, so a re-run could not detect a leak. The earlier result does not carry over either, for two reasons raised in the instructor feedback on my TC6 submission. First, the vendor filter scores 1.000 only when code passes the vendor; in the app the model chooses it, and this model made no tool call on 7 of 13 questions. Second, a model that barely answers cannot follow an attacker, so few leaks would show weakness, not safety. What would make it real, as that feedback recommended: the server sets the vendor scope from the login, not the model, and the attacks are replayed on a model strong enough to follow them.</blockquote>
+  <p class="help">Canary: a made-up line hidden in test copies of a contract; if it shows up in an answer, something leaked. /tmp: a temporary folder the computer empties on restart.</p>
+  <p class="src">Source: <a href="https://github.com/bestdash/FDE1/blob/main/use_case/decisions.md">decisions.md</a> (Week 8: serving the fine-tune, and the injection regression) · <a href="https://github.com/bestdash/FDE1/blob/main/use_case/evals/attack_run.py">attack_run.py</a> · <a href="https://github.com/bestdash/FDE1/blob/main/use_case/evals/attacks.jsonl">attacks.jsonl</a> (TC6)</p>
+</div>
+</section>
+
+<section id="decision" data-label="The decision" data-time="4:05" data-n="→">
+<div class="wrap">
+  <p class="kicker">Does the saving justify the gap?</p>
+  <h2 class="slide-h">No, not today. One wrong notice deadline costs more than the 20 USD saved per 1,000 questions.</h2>
+  <blockquote class="hers">The saving does not justify the gap today. The open model saves about 20 USD per 1,000 requests, but a lost or wrong notice deadline can renew a contract for another full term, which costs far more than that. The fine-tune got 6 of 9 deadlines right, and even the frontier model was a day off once, so the deadline should be computed by code whichever model runs. Until an open model is precise enough on this, the sponsor's choice of a frontier model is the right call</blockquote>
+  <div class="grid g3">
+    <div class="card accent"><h4>1. The deadline in code</h4>The contract record gets a notice deadline computed by code, so any model copies it instead of calculating it.</div>
+    <div class="card"><h4>2. Train the whole loop</h4>Training on whole agent conversations (question, searches, results, answer) on a GPU, so a small model learns when to search.</div>
+    <div class="card"><h4>3. Later: routing</h4>Simple date questions to the small model, the rest to the frontier model. Not for now: the sponsor wants the frontier model.</div>
+  </div>
+  <p class="help">What would close the gap, from my decision log. Would switch if: an open model reaches the closed headline on the same harness, or data location rules require running on our own hardware.</p>
+  <p class="src">Source: <a href="https://github.com/bestdash/FDE1/blob/main/use_case/decisions.md">decisions.md</a> (Week 8: the final numbers and the decision)</p>
+</div>
+</section>
+
+<section id="next" data-label="What stays" data-time="4:35" data-n="→">
+<div class="wrap">
+  <p class="kicker">What stays, and what is next</p>
+  <h2 class="slide-h">The same tests now measure any model I try</h2>
+  <div class="grid g3">
+    <div class="card accent"><h4>Stays</h4>One command measures a model on my 13 questions with tokens, cost and latency, and compares it with the frozen baseline and today's closed run.</div>
+    <div class="card"><h4>Next: the deadline in the record</h4>Week 7 found the gap, Week 8 proved neither a prompt nor a fine-tune closes it: the last day to give notice, computed by code, with its sources.</div>
+    <div class="card"><h4>Next: Week 9</h4>"Where it runs" becomes the question: the small model can run on our own hardware, as one 531 MB file.</div>
+  </div>
+  <p class="moral">This week's lesson:<br><span>a model learns the shape from 80 examples; the calendar belongs in code.</span></p>
+</div>
+</section>
+
+</main>
+
+<script>
+const LOOM_URL = "";
+
+(function(){
+  const loom = document.getElementById('loomLink');
+  if (loom && LOOM_URL) { loom.href = LOOM_URL; loom.target = '_blank'; loom.rel = 'noopener'; }
+  else if (loom) { loom.remove(); }
+
+  const sections = Array.from(document.querySelectorAll('main section'));
+  const nav = document.getElementById('nav');
+  let slideNo = 0;
+  const links = sections.map((s) => {
+    const a = document.createElement('a');
+    a.href = '#' + s.id;
+    const isDoc = s.classList.contains('doc-only');
+    if (!isDoc) slideNo++;
+    a.innerHTML = '<span class="n">' + (isDoc ? '·' : slideNo) + '</span><span>' + s.dataset.label + '</span>' +
+      (isDoc ? '<span class="doc">detail</span>' : '<span class="t">' + (s.dataset.time || '') + '</span>');
+    a.addEventListener('click', e => { e.preventDefault(); s.scrollIntoView({behavior:'smooth', block:'start'}); });
+    nav.appendChild(a);
+    return a;
+  });
+
+  const presenter = () => document.body.classList.contains('presenter');
+  const visibleIdx = () => sections.map((s, i) => i).filter(i => !(presenter() && sections[i].classList.contains('doc-only')));
+  function currentIndex(){
+    const line = window.innerHeight * 0.35; let cur = visibleIdx()[0];
+    visibleIdx().forEach(i => { if (sections[i].getBoundingClientRect().top <= line) cur = i; });
+    return cur;
+  }
+  function update(){
+    const vis = visibleIdx(); const cur = currentIndex(); const pos = vis.indexOf(cur);
+    links.forEach((a, i) => {
+      a.classList.toggle('hide', !vis.includes(i));
+      a.classList.toggle('on', i === cur);
+      a.classList.toggle('done', vis.includes(i) && vis.indexOf(i) < pos);
+    });
+    document.getElementById('pos').textContent = pos + 1;
+    document.getElementById('tot').textContent = vis.length;
+    document.querySelector('#prog i').style.width = ((pos + 1) / vis.length * 100) + '%';
+    document.getElementById('modeLabel').textContent = presenter() ? 'Presenter' : 'Document';
+  }
+  function go(step){
+    const vis = visibleIdx(); const pos = vis.indexOf(currentIndex());
+    sections[vis[Math.max(0, Math.min(vis.length - 1, pos + step))]].scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  document.addEventListener('keydown', e => {
+    if (e.target.closest && e.target.closest('input,textarea,select')) return;
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+    else if (e.key === 'p' || e.key === 'P') {
+      const keep = sections[currentIndex()];
+      document.body.classList.toggle('presenter');
+      let i = sections.indexOf(keep);
+      while (presenter() && i > 0 && sections[i].classList.contains('doc-only')) i--;
+      sections[i].scrollIntoView({block:'start'});
+      update();
+    }
+  });
+  if (location.hash === '#present') document.body.classList.add('presenter');
+  let ticking = false;
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { update(); ticking = false; }); } }, {passive:true});
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+</body>
+</html>
